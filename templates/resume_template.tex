@@ -1,0 +1,94 @@
+%-------------------------
+% Professional Resume Template
+% Author: AI Resume Builder
+% Note: Uses only basic LaTeX packages for maximum compatibility
+%-------------------------
+
+\documentclass[11pt,a4paper]{article}
+
+% Packages (all commonly available)
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{parskip}
+
+% Colors
+\definecolor{primary}{RGB}{0, 79, 144}
+\definecolor{secondary}{RGB}{64, 64, 64}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=primary
+}
+
+% Section formatting
+\titleformat{\section}{\Large\bfseries\color{primary}}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{12pt}{8pt}
+
+% Custom commands
+\newcommand{\resumename}[1]{\centerline{\Huge\bfseries #1}\vspace{2pt}}
+\newcommand{\contact}[1]{\centerline{\small #1}\vspace{4pt}}
+
+\begin{document}
+
+% ============ HEADER ============
+\resumename{<<FULL_NAME>>}
+\contact{
+    Phone: <<PHONE>> \quad
+    Email: \href{mailto:<<EMAIL>>}{<<EMAIL>>}
+}
+\contact{
+    LinkedIn: \href{<<LINKEDIN>>}{LinkedIn Profile} \quad
+    GitHub: \href{<<GITHUB>>}{GitHub Profile}
+}
+
+% ============ PROFESSIONAL SUMMARY ============
+\section{Professional Summary}
+<<PROFESSIONAL_SUMMARY>>
+
+% ============ EDUCATION ============
+\section{Education}
+\textbf{<<DEGREE>>} \hfill <<YEAR_OF_PASSING>> \\
+<<COLLEGE_NAME>> \hfill CGPA: <<CGPA>>
+
+% ============ TECHNICAL SKILLS ============
+\section{Technical Skills}
+\begin{itemize}[leftmargin=*, nosep]
+    \item \textbf{Technical:} <<TECHNICAL_SKILLS>>
+    \item \textbf{Soft Skills:} <<SOFT_SKILLS>>
+    \item \textbf{Languages:} <<LANGUAGES>>
+\end{itemize}
+
+% ============ PROJECTS ============
+\section{Projects}
+\textbf{<<PROJECT1_NAME>>} \hfill \href{<<PROJECT1_LINK>>}{View Project} \\
+\textit{Tech Stack: <<PROJECT1_TECH>>}
+\begin{itemize}[leftmargin=*, nosep]
+    \item <<PROJECT1_DESCRIPTION>>
+\end{itemize}
+
+% ============ EXPERIENCE ============
+\section{Experience}
+\textbf{<<ROLE>>} \hfill <<COMPANY_NAME>> \\
+\begin{itemize}[leftmargin=*, nosep]
+    \item <<WORK_DESCRIPTION>>
+\end{itemize}
+
+% ============ ACHIEVEMENTS ============
+\section{Achievements \& Certifications}
+\begin{itemize}[leftmargin=*, nosep]
+    \item <<ACHIEVEMENTS>>
+\end{itemize}
+
+% ============ INTERESTS ============
+\section{Interests}
+<<INTERESTS>>
+
+\end{document}

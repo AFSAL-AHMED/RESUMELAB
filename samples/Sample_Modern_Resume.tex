@@ -1,0 +1,117 @@
+%-------------------------
+% Modern Resume Template
+% Author: AI Resume Builder
+% Contemporary design for tech & creative roles
+% Note: Two-column layout with color accents
+%-------------------------
+
+\documentclass[11pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[left=0.6in,top=0.6in,right=0.6in,bottom=0.6in]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{multicol}
+
+% Modern sans-serif font
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% Colors
+\definecolor{primary}{RGB}{0, 122, 204}      % Modern blue
+\definecolor{secondary}{RGB}{72, 72, 72}     % Dark gray
+\definecolor{accent}{RGB}{0, 163, 163}       % Teal accent
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=primary
+}
+
+% Section formatting - modern style
+\titleformat{\section}
+    {\Large\bfseries\color{primary}}
+    {}{0em}{}[\color{primary}\titlerule]
+\titlespacing{\section}{0pt}{10pt}{6pt}
+
+% Subsection formatting
+\titleformat{\subsection}
+    {\large\bfseries\color{secondary}}
+    {}{0em}{}
+\titlespacing{\subsection}{0pt}{8pt}{4pt}
+
+% Custom commands
+\newcommand{\resumename}[1]{
+    \begin{center}
+        {\Huge\bfseries\color{primary} #1}
+    \end{center}
+    \vspace{-8pt}
+}
+
+\newcommand{\contact}[1]{
+    \begin{center}
+        {\small\color{secondary} #1}
+    \end{center}
+    \vspace{-4pt}
+}
+
+\newcommand{\projectitem}[4]{
+    \textbf{\color{primary}#1}\\
+    {\small #2}\\
+    {\small\textit{Technologies:} #3}\\
+    {\small Link: \href{#4}{#4}}
+    \vspace{4pt}
+}
+
+\begin{document}
+
+%---- HEADER ----
+\resumename{Sarah Johnson}
+\contact{+1 (555) 123-4567 \quad $|$ \quad sarah.johnson@email.com}
+\contact{LinkedIn: \href{https://linkedin.com/in/sarahjohnson}{Profile} \quad $|$ \quad GitHub: \href{https://github.com/sarahjohnson}{Profile}}
+
+\vspace{8pt}
+
+%---- PROFESSIONAL SUMMARY ----
+\section*{Professional Summary}
+<<SUMMARY>>
+
+%---- EDUCATION ----
+\section*{Education}
+\textbf{B.Tech in Computer Science and Engineering} $|$ \textit{<<COLLEGE>>}\\
+\textit{Graduated:} <<GRADUATION_YEAR>> \quad \textit{CGPA:} 3.8/4.0
+
+%---- SKILLS ----
+\section*{Technical Skills}
+Python, JavaScript, React, Node.js, SQL, MongoDB, AWS, Docker, Git, REST APIs, TensorFlow, Flask
+
+\subsection*{Soft Skills}
+Team Leadership, Problem Solving, Communication, Time Management, Agile Methodologies
+
+\subsection*{Languages}
+English (Native), Spanish (Intermediate), French (Basic)
+
+%---- PROJECTS ----
+\section*{Projects}
+
+\projectitem{E-Commerce Platform}{Built a full-stack e-commerce platform serving 10,000+ daily users with real-time inventory management, secure payment integration, and personalized recommendations.}{React, Node.js, MongoDB, Stripe API, AWS S3}{https://github.com/sarahjohnson/ecommerce-platform}
+
+\projectitem{<<PROJECT2_NAME>>}{<<PROJECT2_DESCRIPTION>>}{<<PROJECT2_TECH>>}{<<PROJECT2_LINK>>}
+
+\projectitem{<<PROJECT3_NAME>>}{<<PROJECT3_DESCRIPTION>>}{<<PROJECT3_TECH>>}{<<PROJECT3_LINK>>}
+
+%---- WORK EXPERIENCE ----
+\section*{Work Experience}
+<<EXPERIENCE>>
+
+%---- ACHIEVEMENTS ----
+\section*{Achievements \& Certifications}
+• AWS Certified Solutions Architect\n• Winner - University Hackathon 2022\n• Published research paper on ML optimization\n• Dean's List - All semesters\n• Google Code Jam finalist 2021
+
+\end{document}

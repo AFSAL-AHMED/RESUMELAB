@@ -1,0 +1,106 @@
+%-------------------------
+% Classic Resume Template
+% Author: AI Resume Builder  
+% Traditional design for corporate & formal roles
+% Note: Conservative single-column layout
+%-------------------------
+
+\documentclass[11pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+% Traditional serif font
+\usepackage{times}
+
+% Hyperlink setup (minimal, professional)
+\hypersetup{
+    colorlinks=false,
+    pdfborder={0 0 0}
+}
+
+% Minimal formatting
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+
+% Section formatting - traditional style
+\titleformat{\section}
+    {\large\bfseries}
+    {}{0em}{\MakeUppercase}[\titlerule]
+\titlespacing{\section}{0pt}{12pt}{6pt}
+
+% Subsection formatting
+\titleformat{\subsection}
+    {\normalsize\bfseries}
+    {}{0em}{}
+\titlespacing{\subsection}{0pt}{8pt}{4pt}
+
+\begin{document}
+
+%---- HEADER ----
+\begin{center}
+    {\LARGE\textbf{Sarah Johnson}}\\[6pt]
+    +1 (555) 123-4567 $\bullet$ sarah.johnson@email.com\\[4pt]
+    LinkedIn: \href{https://linkedin.com/in/sarahjohnson}{https://linkedin.com/in/sarahjohnson} $\bullet$ GitHub: \href{https://github.com/sarahjohnson}{https://github.com/sarahjohnson}
+\end{center}
+
+\vspace{6pt}
+
+%---- PROFESSIONAL SUMMARY ----
+\section{Professional Summary}
+<<SUMMARY>>
+
+%---- EDUCATION ----
+\section{Education}
+\textbf{B.Tech in Computer Science and Engineering}\\
+<<COLLEGE>>, <<GRADUATION_YEAR>>\\
+CGPA: 3.8/4.0
+
+%---- SKILLS ----
+\section{Skills}
+
+\subsection*{Technical Skills}
+Python, JavaScript, React, Node.js, SQL, MongoDB, AWS, Docker, Git, REST APIs, TensorFlow, Flask
+
+\subsection*{Soft Skills}
+Team Leadership, Problem Solving, Communication, Time Management, Agile Methodologies
+
+\subsection*{Languages}
+English (Native), Spanish (Intermediate), French (Basic)
+
+%---- PROFESSIONAL EXPERIENCE ----
+\section{Professional Experience}
+<<EXPERIENCE>>
+
+%---- PROJECTS ----
+\section{Projects}
+
+\textbf{E-Commerce Platform}\\
+Built a full-stack e-commerce platform serving 10,000+ daily users with real-time inventory management, secure payment integration, and personalized recommendations.\\
+\textit{Technologies Used:} React, Node.js, MongoDB, Stripe API, AWS S3\\
+\textit{Project Link:} \href{https://github.com/sarahjohnson/ecommerce-platform}{https://github.com/sarahjohnson/ecommerce-platform}
+
+\vspace{6pt}
+
+\textbf{<<PROJECT2_NAME>>}\\
+<<PROJECT2_DESCRIPTION>>\\
+\textit{Technologies Used:} <<PROJECT2_TECH>>\\
+\textit{Project Link:} \href{<<PROJECT2_LINK>>}{<<PROJECT2_LINK>>}
+
+\vspace{6pt}
+
+\textbf{<<PROJECT3_NAME>>}\\
+<<PROJECT3_DESCRIPTION>>\\
+\textit{Technologies Used:} <<PROJECT3_TECH>>\\
+\textit{Project Link:} \href{<<PROJECT3_LINK>>}{<<PROJECT3_LINK>>}
+
+%---- ACHIEVEMENTS ----
+\section{Achievements \& Certifications}
+• AWS Certified Solutions Architect\n• Winner - University Hackathon 2022\n• Published research paper on ML optimization\n• Dean's List - All semesters\n• Google Code Jam finalist 2021
+
+\end{document}

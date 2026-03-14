@@ -1,0 +1,94 @@
+%-------------------------
+% Professional Resume Template
+% Author: AI Resume Builder
+% Note: Uses only basic LaTeX packages for maximum compatibility
+%-------------------------
+
+\documentclass[11pt,a4paper]{article}
+
+% Packages (all commonly available)
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{parskip}
+
+% Colors
+\definecolor{primary}{RGB}{0, 79, 144}
+\definecolor{secondary}{RGB}{64, 64, 64}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=primary
+}
+
+% Section formatting
+\titleformat{\section}{\Large\bfseries\color{primary}}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{12pt}{8pt}
+
+% Custom commands
+\newcommand{\resumename}[1]{\centerline{\Huge\bfseries #1}\vspace{2pt}}
+\newcommand{\contact}[1]{\centerline{\small #1}\vspace{4pt}}
+
+\begin{document}
+
+% ============ HEADER ============
+\resumename{Sarah Johnson}
+\contact{
+    Phone: +1 (555) 123-4567 \quad
+    Email: \href{mailto:sarah.johnson@email.com}{sarah.johnson@email.com}
+}
+\contact{
+    LinkedIn: \href{https://linkedin.com/in/sarahjohnson}{LinkedIn Profile} \quad
+    GitHub: \href{https://github.com/sarahjohnson}{GitHub Profile}
+}
+
+% ============ PROFESSIONAL SUMMARY ============
+\section{Professional Summary}
+Results-driven software engineer with 2+ years of experience building scalable web applications. Passionate about clean code, user-centric design, and continuous learning. Seeking challenging opportunities to leverage technical expertise in full-stack development.
+
+% ============ EDUCATION ============
+\section{Education}
+\textbf{B.Tech in Computer Science and Engineering} \hfill 2023 \\
+Stanford University \hfill CGPA: 3.8/4.0
+
+% ============ TECHNICAL SKILLS ============
+\section{Technical Skills}
+\begin{itemize}[leftmargin=*, nosep]
+    \item \textbf{Technical:} Python, JavaScript, React, Node.js, SQL, MongoDB, AWS, Docker, Git, REST APIs, TensorFlow, Flask
+    \item \textbf{Soft Skills:} Team Leadership, Problem Solving, Communication, Time Management, Agile Methodologies
+    \item \textbf{Languages:} English (Native), Spanish (Intermediate), French (Basic)
+\end{itemize}
+
+% ============ PROJECTS ============
+\section{Projects}
+\textbf{E-Commerce Platform} \hfill \href{https://github.com/sarahjohnson/ecommerce-platform}{View Project} \\
+\textit{Tech Stack: React, Node.js, MongoDB, Stripe API, AWS S3}
+\begin{itemize}[leftmargin=*, nosep]
+    \item Built a full-stack e-commerce platform serving 10,000+ daily users with real-time inventory management, secure payment integration, and personalized recommendations.
+\end{itemize}
+
+% ============ EXPERIENCE ============
+\section{Experience}
+\textbf{Software Engineer} \hfill TechCorp Inc. \\
+\begin{itemize}[leftmargin=*, nosep]
+    \item TechCorp Inc., Software Engineer, June 2021 - Present\n• Developed microservices architecture serving 1M+ users\n• Optimized database queries reducing response time by 40\%\n• Led team of 3 junior developers on major feature releases\n• Implemented CI/CD pipeline improving deployment efficiency by 50\%
+\end{itemize}
+
+% ============ ACHIEVEMENTS ============
+\section{Achievements \& Certifications}
+\begin{itemize}[leftmargin=*, nosep]
+    \item • AWS Certified Solutions Architect\n• Winner - University Hackathon 2022\n• Published research paper on ML optimization\n• Dean's List - All semesters\n• Google Code Jam finalist 2021
+\end{itemize}
+
+% ============ INTERESTS ============
+\section{Interests}
+Open source contributions, Technical blogging, Chess, Photography
+
+\end{document}

@@ -1,0 +1,106 @@
+%-------------------------
+% Modern Resume Template
+% Author: AI Resume Builder
+% Contemporary design for tech & creative roles
+% Note: Colorful design with modern aesthetics
+%-------------------------
+
+\documentclass[11pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[left=0.6in,top=0.6in,right=0.6in,bottom=0.6in]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{parskip}
+
+% Modern sans-serif font
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% Colors
+\definecolor{primary}{RGB}{0, 122, 204}      % Modern blue
+\definecolor{secondary}{RGB}{72, 72, 72}     % Dark gray
+\definecolor{accent}{RGB}{0, 163, 163}       % Teal accent
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=primary
+}
+
+% Section formatting - modern style
+\titleformat{\section}
+    {\Large\bfseries\color{primary}}
+    {}{0em}{}[\color{primary}\titlerule]
+\titlespacing{\section}{0pt}{10pt}{6pt}
+
+% Custom commands
+\newcommand{\resumename}[1]{
+    \begin{center}
+        {\Huge\bfseries\color{primary} #1}
+    \end{center}
+    \vspace{-8pt}
+}
+
+\newcommand{\contact}[1]{
+    \begin{center}
+        {\small\color{secondary} #1}
+    \end{center}
+    \vspace{-4pt}
+}
+
+\begin{document}
+
+%---- HEADER ----
+\resumename{<<FULL_NAME>>}
+\contact{<<PHONE>> \quad $|$ \quad <<EMAIL>>}
+\contact{LinkedIn: \href{<<LINKEDIN>>}{Profile} \quad $|$ \quad GitHub: \href{<<GITHUB>>}{Profile}}
+
+\vspace{8pt}
+
+%---- PROFESSIONAL SUMMARY ----
+\section*{Professional Summary}
+<<PROFESSIONAL_SUMMARY>>
+
+%---- EDUCATION ----
+\section*{Education}
+\textbf{<<DEGREE>>} \hfill \textit{<<YEAR_OF_PASSING>>}\\
+\textit{<<COLLEGE_NAME>>} \hfill \textit{CGPA: <<CGPA>>}
+
+%---- SKILLS ----
+\section*{Skills}
+\textbf{Technical Skills:} <<TECHNICAL_SKILLS>>
+
+\textbf{Soft Skills:} <<SOFT_SKILLS>>
+
+\textbf{Languages:} <<LANGUAGES>>
+
+%---- PROJECTS ----
+\section*{Projects}
+\textbf{\color{primary}<<PROJECT1_NAME>>} \hfill \href{<<PROJECT1_LINK>>}{\small View Project}\\
+{\small\textit{Technologies:} <<PROJECT1_TECH>>}
+\begin{itemize}[leftmargin=*, nosep]
+    \item <<PROJECT1_DESCRIPTION>>
+\end{itemize}
+
+%---- WORK EXPERIENCE ----
+\section*{Experience}
+\textbf{<<ROLE>>} \hfill \textit{<<COMPANY_NAME>>}
+\begin{itemize}[leftmargin=*, nosep]
+    \item <<WORK_DESCRIPTION>>
+\end{itemize}
+
+%---- ACHIEVEMENTS ----
+\section*{Achievements \& Certifications}
+<<ACHIEVEMENTS>>
+
+%---- INTERESTS ----
+\section*{Interests}
+<<INTERESTS>>
+
+\end{document}

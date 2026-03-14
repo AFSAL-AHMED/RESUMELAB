@@ -1,0 +1,9 @@
+gspread
+google-auth
+pandas
+mistralai
+streamlit
+plotly
+matplotlib
+PyPDF2
+ollama

@@ -1,0 +1,88 @@
+%-------------------------
+% Classic Resume Template
+% Author: AI Resume Builder  
+% Traditional design for corporate & formal roles
+% Note: Conservative single-column layout
+%-------------------------
+
+\documentclass[11pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+% Traditional serif font
+\usepackage{times}
+
+% Hyperlink setup (minimal, professional)
+\hypersetup{
+    colorlinks=false,
+    pdfborder={0 0 0}
+}
+
+% Minimal formatting
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+
+% Section formatting - traditional style
+\titleformat{\section}
+    {\large\bfseries}
+    {}{0em}{\MakeUppercase}[\titlerule]
+\titlespacing{\section}{0pt}{12pt}{6pt}
+
+\begin{document}
+
+%---- HEADER ----
+\begin{center}
+    {\LARGE\textbf{<<FULL_NAME>>}}\\[6pt]
+    <<PHONE>> $\bullet$ <<EMAIL>>\\[4pt]
+    LinkedIn: \href{<<LINKEDIN>>}{<<LINKEDIN>>} $\bullet$ GitHub: \href{<<GITHUB>>}{<<GITHUB>>}
+\end{center}
+
+\vspace{6pt}
+
+%---- PROFESSIONAL SUMMARY ----
+\section{Professional Summary}
+<<PROFESSIONAL_SUMMARY>>
+
+%---- EDUCATION ----
+\section{Education}
+\textbf{<<DEGREE>>} \hfill <<YEAR_OF_PASSING>>\\
+<<COLLEGE_NAME>> \hfill CGPA: <<CGPA>>
+
+%---- SKILLS ----
+\section{Skills}
+\textbf{Technical Skills:} <<TECHNICAL_SKILLS>>
+
+\textbf{Soft Skills:} <<SOFT_SKILLS>>
+
+\textbf{Languages:} <<LANGUAGES>>
+
+%---- PROFESSIONAL EXPERIENCE ----
+\section{Professional Experience}
+\textbf{<<ROLE>>} \hfill \textit{<<COMPANY_NAME>>}
+\begin{itemize}[leftmargin=*, nosep]
+    \item <<WORK_DESCRIPTION>>
+\end{itemize}
+
+%---- PROJECTS ----
+\section{Projects}
+\textbf{<<PROJECT1_NAME>>} \hfill \href{<<PROJECT1_LINK>>}{View Project}\\
+\textit{Technologies Used:} <<PROJECT1_TECH>>
+\begin{itemize}[leftmargin=*, nosep]
+    \item <<PROJECT1_DESCRIPTION>>
+\end{itemize}
+
+%---- ACHIEVEMENTS ----
+\section{Achievements \& Certifications}
+<<ACHIEVEMENTS>>
+
+%---- INTERESTS ----
+\section{Interests}
+<<INTERESTS>>
+
+\end{document}

@@ -1,0 +1,544 @@
+{
+    "industries": {
+        "software_engineering": {
+            "core_keywords": [
+                "Python",
+                "JavaScript",
+                "Java",
+                "C++",
+                "React",
+                "Node.js",
+                "Angular",
+                "Vue.js",
+                "SQL",
+                "MongoDB",
+                "PostgreSQL",
+                "Git",
+                "Docker",
+                "Kubernetes",
+                "AWS",
+                "Azure",
+                "GCP",
+                "REST API",
+                "GraphQL",
+                "Microservices",
+                "CI/CD",
+                "Jenkins",
+                "Linux",
+                "Agile",
+                "Scrum",
+                "TypeScript",
+                "HTML",
+                "CSS",
+                "Redux",
+                "Express",
+                "Django",
+                "Flask",
+                "Spring Boot"
+            ],
+            "trending_keywords": [
+                "GenAI",
+                "LLM",
+                "Cloud-Native",
+                "Serverless",
+                "DevOps",
+                "MLOps",
+                "Terraform",
+                "Ansible",
+                "ChatGPT",
+                "Machine Learning",
+                "AI",
+                "Blockchain",
+                "Web3",
+                "Rust",
+                "Go",
+                "Next.js",
+                "FastAPI",
+                "Kafka",
+                "Redis"
+            ],
+            "soft_skills": [
+                "Leadership",
+                "Mentoring",
+                "Cross-functional",
+                "Collaboration",
+                "Problem Solving",
+                "Communication",
+                "Team Player",
+                "Stakeholder Management",
+                "Code Review",
+                "Technical Leadership",
+                "Agile",
+                "Project Management"
+            ],
+            "recruiter_queries": [
+                "software developer python aws",
+                "full stack engineer react node",
+                "backend developer microservices",
+                "frontend developer react typescript",
+                "devops engineer kubernetes docker",
+                "software engineer machine learning"
+            ]
+        },
+        "data_science": {
+            "core_keywords": [
+                "Python",
+                "R",
+                "SQL",
+                "Machine Learning",
+                "Deep Learning",
+                "TensorFlow",
+                "PyTorch",
+                "Scikit-learn",
+                "Pandas",
+                "NumPy",
+                "Data Visualization",
+                "Tableau",
+                "Power BI",
+                "Statistics",
+                "Hypothesis Testing",
+                "A/B Testing",
+                "Feature Engineering",
+                "Model Deployment",
+                "Big Data",
+                "Spark",
+                "Hadoop"
+            ],
+            "trending_keywords": [
+                "LLM",
+                "GPT",
+                "NLP",
+                "Computer Vision",
+                "Transformers",
+                "BERT",
+                "MLOps",
+                "AutoML",
+                "XGBoost",
+                "LightGBM",
+                "Keras",
+                "FastAI",
+                "Hugging Face",
+                "Streamlit",
+                "Gradio",
+                "MLflow",
+                "Kubeflow"
+            ],
+            "soft_skills": [
+                "Business Acumen",
+                "Stakeholder Communication",
+                "Data Storytelling",
+                "Problem Solving",
+                "Critical Thinking",
+                "Research",
+                "Presentation"
+            ],
+            "recruiter_queries": [
+                "data scientist machine learning python",
+                "ml engineer tensorflow pytorch",
+                "data analyst sql tableau",
+                "nlp engineer transformers"
+            ]
+        },
+        "product_management": {
+            "core_keywords": [
+                "Product Strategy",
+                "Roadmap",
+                "Product Vision",
+                "User Stories",
+                "Agile",
+                "Scrum",
+                "JIRA",
+                "Figma",
+                "Wireframing",
+                "A/B Testing",
+                "Analytics",
+                "KPIs",
+                "OKRs",
+                "Stakeholder Management",
+                "Go-to-Market",
+                "User Research",
+                "Product-Market Fit",
+                "Prioritization",
+                "Feature Specs"
+            ],
+            "trending_keywords": [
+                "Product-Led Growth",
+                "Growth Hacking",
+                "SaaS",
+                "B2B",
+                "B2C",
+                "AI Products",
+                "Platform",
+                "API Strategy",
+                "Data-Driven",
+                "User Analytics"
+            ],
+            "soft_skills": [
+                "Leadership",
+                "Communication",
+                "Negotiation",
+                "Cross-functional",
+                "Strategic Thinking",
+                "Influence",
+                "Decision Making",
+                "Empathy"
+            ],
+            "recruiter_queries": [
+                "product manager saas b2b",
+                "senior product manager platform",
+                "technical product manager api"
+            ]
+        },
+        "marketing": {
+            "core_keywords": [
+                "Digital Marketing",
+                "SEO",
+                "SEM",
+                "Google Ads",
+                "Facebook Ads",
+                "Content Marketing",
+                "Social Media",
+                "Email Marketing",
+                "Marketing Automation",
+                "HubSpot",
+                "Salesforce",
+                "Google Analytics",
+                "Growth Marketing",
+                "Brand Strategy",
+                "Campaign Management",
+                "Lead Generation",
+                "ROI"
+            ],
+            "trending_keywords": [
+                "Influencer Marketing",
+                "TikTok Marketing",
+                "AI Marketing",
+                "Marketing AI",
+                "Personalization",
+                "MarTech",
+                "Customer Journey",
+                "Omnichannel"
+            ],
+            "soft_skills": [
+                "Creativity",
+                "Storytelling",
+                "Communication",
+                "Analytical Thinking",
+                "Project Management",
+                "Collaboration",
+                "Brand Building"
+            ],
+            "recruiter_queries": [
+                "digital marketing manager seo sem",
+                "growth marketing lead generation",
+                "content marketing strategist"
+            ]
+        },
+        "sales": {
+            "core_keywords": [
+                "B2B Sales",
+                "Enterprise Sales",
+                "SaaS Sales",
+                "Account Management",
+                "Business Development",
+                "Lead Generation",
+                "Pipeline Management",
+                "Salesforce CRM",
+                "Cold Calling",
+                "Negotiation",
+                "Closing",
+                "Sales Strategy",
+                "Revenue Growth",
+                "Customer Acquisition",
+                "Quota Attainment"
+            ],
+            "trending_keywords": [
+                "Sales Enablement",
+                "Revenue Operations",
+                "Sales Tech",
+                "Social Selling",
+                "Account-Based Marketing",
+                "Customer Success",
+                "Subscription Sales"
+            ],
+            "soft_skills": [
+                "Communication",
+                "Persuasion",
+                "Relationship Building",
+                "Resilience",
+                "Active Listening",
+                "Problem Solving",
+                "Time Management"
+            ],
+            "recruiter_queries": [
+                "enterprise sales executive saas",
+                "business development manager b2b",
+                "account executive software sales"
+            ]
+        },
+        "finance": {
+            "core_keywords": [
+                "Financial Analysis",
+                "Financial Modeling",
+                "Excel",
+                "Budgeting",
+                "Forecasting",
+                "FP&A",
+                "Accounting",
+                "GAAP",
+                "IFRS",
+                "Valuation",
+                "Investment Banking",
+                "Private Equity",
+                "Risk Management",
+                "Compliance",
+                "SAP",
+                "Oracle",
+                "QuickBooks",
+                "Financial Reporting",
+                "Audit"
+            ],
+            "trending_keywords": [
+                "FinTech",
+                "Cryptocurrency",
+                "Blockchain Finance",
+                "Algorithmic Trading",
+                "ESG",
+                "Sustainable Finance",
+                "Data Analytics",
+                "Python Finance"
+            ],
+            "soft_skills": [
+                "Attention to Detail",
+                "Analytical Thinking",
+                "Problem Solving",
+                "Communication",
+                "Integrity",
+                "Time Management",
+                "Critical Thinking"
+            ],
+            "recruiter_queries": [
+                "financial analyst fp&a",
+                "investment banking analyst",
+                "finance manager budgeting forecasting"
+            ]
+        },
+        "design": {
+            "core_keywords": [
+                "UI/UX Design",
+                "Figma",
+                "Adobe XD",
+                "Sketch",
+                "Prototyping",
+                "Wireframing",
+                "User Research",
+                "Usability Testing",
+                "Design Systems",
+                "Adobe Photoshop",
+                "Illustrator",
+                "InDesign",
+                "Design Thinking",
+                "Responsive Design",
+                "Mobile Design",
+                "Web Design",
+                "Visual Design"
+            ],
+            "trending_keywords": [
+                "AI Design Tools",
+                "Midjourney",
+                "Generative Design",
+                "3D Design",
+                "Motion Graphics",
+                "Micro-interactions",
+                "Design Ops",
+                "Accessibility"
+            ],
+            "soft_skills": [
+                "Creativity",
+                "Collaboration",
+                "Empathy",
+                "Communication",
+                "Problem Solving",
+                "Attention to Detail",
+                "Adaptability"
+            ],
+            "recruiter_queries": [
+                "ui ux designer figma",
+                "product designer user research",
+                "visual designer branding"
+            ]
+        },
+        "human_resources": {
+            "core_keywords": [
+                "Talent Acquisition",
+                "Recruiting",
+                "HR Management",
+                "Employee Relations",
+                "Performance Management",
+                "HRIS",
+                "Workday",
+                "ADP",
+                "Payroll",
+                "Benefits Administration",
+                "Compensation",
+                "Training & Development",
+                "Onboarding",
+                "Compliance",
+                "Labor Law",
+                "Diversity & Inclusion"
+            ],
+            "trending_keywords": [
+                "People Analytics",
+                "HR Tech",
+                "Employee Experience",
+                "Remote Work",
+                "Hybrid Work",
+                "DEI",
+                "Employer Branding",
+                "HR Automation"
+            ],
+            "soft_skills": [
+                "Empathy",
+                "Communication",
+                "Conflict Resolution",
+                "Confidentiality",
+                "Organization",
+                "Multitasking",
+                "Relationship Building"
+            ],
+            "recruiter_queries": [
+                "hr manager talent acquisition",
+                "recruiter technical hiring",
+                "hris specialist workday"
+            ]
+        },
+        "operations": {
+            "core_keywords": [
+                "Operations Management",
+                "Process Improvement",
+                "Supply Chain",
+                "Logistics",
+                "Inventory Management",
+                "Procurement",
+                "Six Sigma",
+                "Lean Manufacturing",
+                "Project Management",
+                "Vendor Management",
+                "Quality Control",
+                "ERP",
+                "SAP",
+                "Oracle",
+                "Continuous Improvement"
+            ],
+            "trending_keywords": [
+                "Operations Analytics",
+                "Supply Chain Analytics",
+                "Automation",
+                "Digital Transformation",
+                "RevOps",
+                "Business Operations",
+                "Ops Tech"
+            ],
+            "soft_skills": [
+                "Problem Solving",
+                "Analytical Thinking",
+                "Leadership",
+                "Communication",
+                "Organization",
+                "Process Oriented",
+                "Efficiency"
+            ],
+            "recruiter_queries": [
+                "operations manager supply chain",
+                "operations analyst process improvement",
+                "logistics manager procurement"
+            ]
+        },
+        "customer_success": {
+            "core_keywords": [
+                "Customer Success",
+                "Customer Support",
+                "Account Management",
+                "Client Relations",
+                "Customer Retention",
+                "Onboarding",
+                "SaaS",
+                "Customer Experience",
+                "CRM",
+                "Salesforce",
+                "HubSpot",
+                "Zendesk",
+                "Customer Health Scores",
+                "Churn Reduction",
+                "Upselling",
+                "Cross-selling"
+            ],
+            "trending_keywords": [
+                "Customer Success Management",
+                "Customer Journey Mapping",
+                "Product Adoption",
+                "Customer Analytics",
+                "CS Ops",
+                "PLG",
+                "Community Building"
+            ],
+            "soft_skills": [
+                "Empathy",
+                "Communication",
+                "Problem Solving",
+                "Active Listening",
+                "Patience",
+                "Relationship Building",
+                "Proactive",
+                "Customer-Centric"
+            ],
+            "recruiter_queries": [
+                "customer success manager saas",
+                "customer support specialist",
+                "account manager customer retention"
+            ]
+        }
+    },
+    "common_sections": {
+        "headline_keywords": [
+            "Experienced",
+            "Senior",
+            "Passionate",
+            "Skilled",
+            "Expert",
+            "Specialist",
+            "Lead",
+            "Manager"
+        ],
+        "action_verbs": [
+            "Led",
+            "Developed",
+            "Built",
+            "Designed",
+            "Implemented",
+            "Managed",
+            "Architected",
+            "Optimized",
+            "Delivered",
+            "Launched",
+            "Scaled",
+            "Spearheaded",
+            "Pioneered",
+            "Drove",
+            "Achieved",
+            "Improved"
+        ],
+        "metrics_indicators": [
+            "%",
+            "increase",
+            "decrease",
+            "reduced",
+            "improved",
+            "grew",
+            "saved",
+            "$",
+            "users",
+            "revenue"
+        ]
+    }
+}

@@ -1,0 +1,53 @@
+# ============ SECRETS & CREDENTIALS ============
+.env
+credentials.json
+*.key
+*.pem
+service_account*.json
+
+# ============ GENERATED OUTPUT (never commit these) ============
+resumes/
+output.txt
+resume_tracking.json
+
+# ============ PYTHON ============
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# ============ VIRTUAL ENVIRONMENTS ============
+venv/
+.venv/
+env/
+.env/
+
+# ============ IDEs & EDITORS ============
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ============ OS FILES ============
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============ LATEX BUILD ARTIFACTS ============
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# ============ COMPILED PDFS IN SAMPLES ============
+samples/*.pdf

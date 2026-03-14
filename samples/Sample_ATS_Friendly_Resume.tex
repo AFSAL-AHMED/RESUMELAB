@@ -1,0 +1,100 @@
+%-------------------------
+% ATS-Friendly Resume Template
+% Author: AI Resume Builder
+% Optimized for Applicant Tracking Systems
+% Note: Minimal formatting for maximum parse-ability
+%-------------------------
+
+\documentclass[10pt,letterpaper]{article}
+
+% Minimal packages for ATS compatibility
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[left=0.5in,top=0.5in,right=0.5in,bottom=0.5in]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+% Sans-serif font (standard, ATS-friendly)
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% Hyperlink setup (no colors for ATS)
+\hypersetup{
+    colorlinks=false,
+    pdfborder={0 0 0}
+}
+
+% Minimal formatting
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% Simple section command
+\newcommand{\sectionheading}[1]{
+    \vspace{4pt}
+    \textbf{\large #1}
+    \vspace{2pt}
+    \hrule
+    \vspace{4pt}
+}
+
+\begin{document}
+
+% ============ HEADER ============
+\begin{center}
+    {\huge\textbf{Sarah Johnson}}\\[4pt]
+    +1 (555) 123-4567 | sarah.johnson@email.com\\[2pt]
+    LinkedIn: \href{https://linkedin.com/in/sarahjohnson}{https://linkedin.com/in/sarahjohnson} | GitHub: \href{https://github.com/sarahjohnson}{https://github.com/sarahjohnson}
+\end{center}
+
+% ============ PROFESSIONAL SUMMARY ============
+\sectionheading{PROFESSIONAL SUMMARY}
+<<SUMMARY>>
+
+% ============ EDUCATION ============
+\sectionheading{EDUCATION}
+\textbf{B.Tech in Computer Science and Engineering} | <<COLLEGE>>\\
+Graduated: <<GRADUATION_YEAR>> | CGPA: 3.8/4.0
+
+% ============ TECHNICAL SKILLS ============
+\sectionheading{TECHNICAL SKILLS}
+Python, JavaScript, React, Node.js, SQL, MongoDB, AWS, Docker, Git, REST APIs, TensorFlow, Flask
+
+% ============ SOFT SKILLS ============
+\sectionheading{SOFT SKILLS}
+Team Leadership, Problem Solving, Communication, Time Management, Agile Methodologies
+
+% ============ LANGUAGES ============
+\sectionheading{LANGUAGES}
+English (Native), Spanish (Intermediate), French (Basic)
+
+% ============ PROJECTS ============
+\sectionheading{PROJECTS}
+
+\textbf{E-Commerce Platform}\\
+Built a full-stack e-commerce platform serving 10,000+ daily users with real-time inventory management, secure payment integration, and personalized recommendations.\\
+Technologies: React, Node.js, MongoDB, Stripe API, AWS S3\\
+Link: \href{https://github.com/sarahjohnson/ecommerce-platform}{https://github.com/sarahjohnson/ecommerce-platform}
+
+\vspace{6pt}
+
+\textbf{<<PROJECT2_NAME>>}\\
+<<PROJECT2_DESCRIPTION>>\\
+Technologies: <<PROJECT2_TECH>>\\
+Link: \href{<<PROJECT2_LINK>>}{<<PROJECT2_LINK>>}
+
+\vspace{6pt}
+
+\textbf{<<PROJECT3_NAME>>}\\
+<<PROJECT3_DESCRIPTION>>\\
+Technologies: <<PROJECT3_TECH>>\\
+Link: \href{<<PROJECT3_LINK>>}{<<PROJECT3_LINK>>}
+
+% ============ WORK EXPERIENCE (if provided) ============
+\sectionheading{WORK EXPERIENCE}
+<<EXPERIENCE>>
+
+% ============ ACHIEVEMENTS ============
+\sectionheading{ACHIEVEMENTS \& CERTIFICATIONS}
+• AWS Certified Solutions Architect\n• Winner - University Hackathon 2022\n• Published research paper on ML optimization\n• Dean's List - All semesters\n• Google Code Jam finalist 2021
+
+\end{document}

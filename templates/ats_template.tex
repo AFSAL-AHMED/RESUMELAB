@@ -1,0 +1,88 @@
+%-------------------------
+% ATS-Friendly Resume Template
+% Author: AI Resume Builder
+% Optimized for Applicant Tracking Systems
+% Note: Minimal formatting for maximum parse-ability
+%-------------------------
+
+\documentclass[10pt,letterpaper]{article}
+
+% Minimal packages for ATS compatibility
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[left=0.5in,top=0.5in,right=0.5in,bottom=0.5in]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+% Sans-serif font (standard, ATS-friendly)
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% Hyperlink setup (no colors for ATS)
+\hypersetup{
+    colorlinks=false,
+    pdfborder={0 0 0}
+}
+
+% Minimal formatting
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% Simple section command
+\newcommand{\sectionheading}[1]{
+    \vspace{4pt}
+    \textbf{\large #1}
+    \vspace{2pt}
+    \hrule
+    \vspace{4pt}
+}
+
+\begin{document}
+
+% ============ HEADER ============
+\begin{center}
+    {\huge\textbf{<<FULL_NAME>>}}\\[4pt]
+    <<PHONE>> | <<EMAIL>>\\[2pt]
+    LinkedIn: \href{<<LINKEDIN>>}{<<LINKEDIN>>} | GitHub: \href{<<GITHUB>>}{<<GITHUB>>}
+\end{center}
+
+% ============ PROFESSIONAL SUMMARY ============
+\sectionheading{PROFESSIONAL SUMMARY}
+<<PROFESSIONAL_SUMMARY>>
+
+% ============ EDUCATION ============
+\sectionheading{EDUCATION}
+\textbf{<<DEGREE>>}\\
+<<COLLEGE_NAME>>, <<YEAR_OF_PASSING>>\\
+CGPA: <<CGPA>>
+
+% ============ TECHNICAL SKILLS ============
+\sectionheading{TECHNICAL SKILLS}
+\textbf{Technical:} <<TECHNICAL_SKILLS>>
+
+\textbf{Soft Skills:} <<SOFT_SKILLS>>
+
+\textbf{Languages:} <<LANGUAGES>>
+
+% ============ PROJECTS ============
+\sectionheading{PROJECTS}
+\textbf{<<PROJECT1_NAME>>}\\
+<<PROJECT1_DESCRIPTION>>\\
+\textit{Technologies:} <<PROJECT1_TECH>>\\
+Link: \href{<<PROJECT1_LINK>>}{<<PROJECT1_LINK>>}
+
+% ============ WORK EXPERIENCE ============
+\sectionheading{WORK EXPERIENCE}
+\textbf{<<ROLE>>} | <<COMPANY_NAME>>\\
+<<WORK_DESCRIPTION>>
+
+% ============ ACHIEVEMENTS ============
+\sectionheading{ACHIEVEMENTS \& CERTIFICATIONS}
+\vspace{-6pt}
+<<ACHIEVEMENTS>>
+
+% ============ INTERESTS ============
+\sectionheading{INTERESTS}
+<<INTERESTS>>
+
+\end{document}
