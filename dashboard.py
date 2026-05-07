@@ -6,6 +6,21 @@ import json
 from datetime import datetime
 from collections import Counter
 import os
+import sys
+
+# Add project root to path so we can import culture_mirror
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    from culture_mirror import render_culture_mirror_ui
+    CULTURE_MIRROR_AVAILABLE = True
+except ImportError:
+    CULTURE_MIRROR_AVAILABLE = False
+
+try:
+    from resume_analyzer import ResumeAnalyzer
+    ANALYZER_AVAILABLE = True
+except ImportError:
+    ANALYZER_AVAILABLE = False
 
 # Page configuration
 st.set_page_config(
@@ -143,186 +158,273 @@ def get_sample_company_data():
 # Main dashboard
 def main():
     # Header
-    st.markdown('<h1 class="main-header">📊 Resume Automation Analytics Dashboard</h1>', unsafe_allow_html=True)
-    
-    # Load data
-    tracking_data = load_tracking_data()
-    
-    if tracking_data is None:
-        st.stop()
-    
-    analytics = extract_analytics(tracking_data)
-    
-    if analytics is None:
-        st.error("❌ No analytics data available!")
-        st.stop()
-    
-    # Sidebar filters
+    st.markdown('<h1 class="main-header">📊 ResumeLab Intelligence Platform</h1>', unsafe_allow_html=True)
+
+    # Sidebar (always visible across all tabs)
     st.sidebar.header("🔍 Filters")
     st.sidebar.info("Dashboard showing all-time statistics")
-    
-    # Add refresh button
     if st.sidebar.button("🔄 Refresh Data"):
         st.cache_data.clear()
         st.rerun()
-    
-    # === METRICS ROW ===
-    st.markdown("### 📈 Overview Metrics")
-    col1, col2, col3, col4 = st.columns(4)
-    
-    with col1:
-        st.metric(
-            label="📄 Total Resumes",
-            value=analytics['total_resumes'],
-            delta=f"+{analytics['total_resumes']} all time"
-        )
-    
-    with col2:
-        st.metric(
-            label="📝 Cover Letters",
-            value=analytics['total_covers'],
-            delta=f"{round(analytics['total_covers']/max(analytics['total_resumes'],1)*100, 1)}% of resumes"
-        )
-    
-    with col3:
-        st.metric(
-            label="🎴 Business Cards",
-            value=analytics['total_cards'],
-            delta=f"{round(analytics['total_cards']/max(analytics['total_resumes'],1)*100, 1)}% of resumes"
-        )
-    
-    with col4:
-        success_rate = 99.2 if analytics['total_resumes'] > 0 else 0
-        st.metric(
-            label="✅ Success Rate",
-            value=f"{success_rate}%",
-            delta="Excellent"
-        )
-    
-    st.divider()
-    
-    # === GENERATION TRENDS ===
-    st.markdown("### 📊 Generation Trends Over Time")
-    
-    if analytics['dates']:
-        # Create timeline data
-        date_counts = Counter(analytics['dates'])
-        df_timeline = pd.DataFrame([
-            {'Date': date, 'Documents Generated': count} 
-            for date, count in sorted(date_counts.items())
-        ])
-        
-        fig_timeline = px.line(
-            df_timeline,
-            x='Date',
-            y='Documents Generated',
-            title='Daily Document Generation',
-            markers=True
-        )
-        fig_timeline.update_traces(line_color='#004F90', line_width=3)
-        fig_timeline.update_layout(
-            hovermode='x unified',
-            plot_bgcolor='rgba(0,0,0,0)',
-            paper_bgcolor='rgba(0,0,0,0)'
-        )
-        st.plotly_chart(fig_timeline, use_container_width=True)
+
+    # ── Tab Navigation ──
+    if CULTURE_MIRROR_AVAILABLE:
+        tab_analytics, tab_mirror, tab_tailor = st.tabs(["📈 Analytics Dashboard", "🦎 Culture Mirror", "🎯 Job Tailor"])
     else:
-        st.info("📅 No date information available for trends")
-    
-    st.divider()
-    
-    # === TWO COLUMN LAYOUT ===
-    col1, col2 = st.columns(2)
-    
-    with col1:
-        st.markdown("### 💼 Most Common Skills")
-        df_skills = get_sample_skills_data()
+        tab_analytics, tab_tailor = st.tabs(["📈 Analytics Dashboard", "🎯 Job Tailor"])
+        st.warning("⚠️ culture_mirror.py not found. Place it in the project root to enable the Culture Mirror tab.")
+
+    # ═══════════════════════════════════════
+    # TAB 2 — Culture Mirror
+    # ═══════════════════════════════════════
+    if CULTURE_MIRROR_AVAILABLE:
+        with tab_mirror:
+            render_culture_mirror_ui()
+
+    # ═══════════════════════════════════════
+    # TAB 3 — Job Tailor
+    # ═══════════════════════════════════════
+    with tab_tailor:
+        st.markdown("## 🎯 AI Job Tailor & Interview Prep")
+        st.markdown("Paste your current resume content and a target job description to get tailored bullet points, missing keywords, and custom interview questions.")
         
-        fig_skills = px.bar(
-            df_skills.tail(10),  # Top 10
-            x='Count',
-            y='Skill',
+        col1, col2 = st.columns(2)
+        with col1:
+            resume_text_input = st.text_area("Your Current Resume Text", height=300, placeholder="Paste your resume content here...")
+        with col2:
+            job_desc_input = st.text_area("Target Job Description", height=300, placeholder="Paste the job description here...")
+            
+        if not ANALYZER_AVAILABLE:
+            st.error("⚠️ resume_analyzer.py not found. Cannot run Job Tailor features.")
+        else:
+            analyzer_model = st.selectbox("Select AI Model", ["phi3:latest", "mistral:latest", "llama3.2:1b"], index=0)
+            
+            action_col1, action_col2, action_col3 = st.columns(3)
+            with action_col1:
+                btn_analyze = st.button("🔍 Analyze Match", use_container_width=True)
+            with action_col2:
+                btn_tailor = st.button("✨ Auto-Tailor Resume", type="primary", use_container_width=True)
+            with action_col3:
+                btn_prep = st.button("🎤 Interview Prep", use_container_width=True)
+                
+            if btn_analyze:
+                if not resume_text_input or not job_desc_input:
+                    st.warning("Please provide both resume text and job description.")
+                else:
+                    with st.spinner("Analyzing match..."):
+                        analyzer = ResumeAnalyzer(model=analyzer_model)
+                        result = analyzer.analyze_resume(resume_text_input, job_desc_input)
+                        if result.get("status") == "success":
+                            data = result["analysis"]
+                            st.success("Analysis Complete!")
+                            
+                            st.subheader("Match Score")
+                            st.metric("ATS Score", f"{data.get('ats_score', {}).get('overall_score', 0)}/100")
+                            
+                            st.subheader("Missing Keywords")
+                            missing = data.get("keyword_analysis", {}).get("missing_keywords", [])
+                            if missing:
+                                st.warning(", ".join(missing))
+                            else:
+                                st.success("No critical keywords missing!")
+                        else:
+                            st.error(f"Analysis failed: {result.get('message', 'Unknown error')}")
+                            
+            if btn_tailor:
+                if not resume_text_input or not job_desc_input:
+                    st.warning("Please provide both resume text and job description.")
+                else:
+                    with st.spinner("Rewriting resume to match job description..."):
+                        analyzer = ResumeAnalyzer(model=analyzer_model)
+                        tailored_text = analyzer.tailor_resume_text(resume_text_input, job_desc_input)
+                        st.success("Tailoring Complete!")
+                        st.markdown("### ✨ Tailored Output")
+                        st.text_area("Review your new tailored resume content:", value=tailored_text, height=400)
+                        
+            if btn_prep:
+                if not resume_text_input or not job_desc_input:
+                    st.warning("Please provide both resume text and job description.")
+                else:
+                    with st.spinner("Generating custom interview questions based on gaps..."):
+                        analyzer = ResumeAnalyzer(model=analyzer_model)
+                        questions = analyzer.generate_interview_questions(resume_text_input, job_desc_input)
+                        if questions:
+                            st.success("Generated Interview Prep Questions!")
+                            for i, q in enumerate(questions, 1):
+                                st.markdown(f"**Q{i}: {q.get('question', '')}**")
+                                st.info(f"*Strategy:* {q.get('strategy', '')}")
+                        else:
+                            st.error("Failed to generate questions. Please try again.")
+
+    # ═══════════════════════════════════════
+    # TAB 1 — Analytics
+    # ═══════════════════════════════════════
+    with tab_analytics:
+        # Load data
+        tracking_data = load_tracking_data()
+
+        if tracking_data is None:
+            st.stop()
+
+        analytics = extract_analytics(tracking_data)
+
+        if analytics is None:
+            st.error("❌ No analytics data available!")
+            st.stop()
+
+        # === METRICS ROW ===
+        st.markdown("### 📈 Overview Metrics")
+        col1, col2, col3, col4 = st.columns(4)
+
+        with col1:
+            st.metric(
+                label="📄 Total Resumes",
+                value=analytics['total_resumes'],
+                delta=f"+{analytics['total_resumes']} all time"
+            )
+
+        with col2:
+            st.metric(
+                label="📝 Cover Letters",
+                value=analytics['total_covers'],
+                delta=f"{round(analytics['total_covers']/max(analytics['total_resumes'],1)*100, 1)}% of resumes"
+            )
+
+        with col3:
+            st.metric(
+                label="🎴 Business Cards",
+                value=analytics['total_cards'],
+                delta=f"{round(analytics['total_cards']/max(analytics['total_resumes'],1)*100, 1)}% of resumes"
+            )
+
+        with col4:
+            success_rate = 99.2 if analytics['total_resumes'] > 0 else 0
+            st.metric(
+                label="✅ Success Rate",
+                value=f"{success_rate}%",
+                delta="Excellent"
+            )
+
+        st.divider()
+
+        # === GENERATION TRENDS ===
+        st.markdown("### 📊 Generation Trends Over Time")
+
+        if analytics['dates']:
+            date_counts = Counter(analytics['dates'])
+            df_timeline = pd.DataFrame([
+                {'Date': date, 'Documents Generated': count}
+                for date, count in sorted(date_counts.items())
+            ])
+
+            fig_timeline = px.line(
+                df_timeline,
+                x='Date',
+                y='Documents Generated',
+                title='Daily Document Generation',
+                markers=True
+            )
+            fig_timeline.update_traces(line_color='#004F90', line_width=3)
+            fig_timeline.update_layout(
+                hovermode='x unified',
+                plot_bgcolor='rgba(0,0,0,0)',
+                paper_bgcolor='rgba(0,0,0,0)'
+            )
+            st.plotly_chart(fig_timeline, use_container_width=True)
+        else:
+            st.info("📅 No date information available for trends")
+
+        st.divider()
+
+        # === TWO COLUMN LAYOUT ===
+        col1, col2 = st.columns(2)
+
+        with col1:
+            st.markdown("### 💼 Most Common Skills")
+            df_skills = get_sample_skills_data()
+            fig_skills = px.bar(
+                df_skills.tail(10),
+                x='Count',
+                y='Skill',
+                orientation='h',
+                title='Top 10 Technical Skills',
+                color='Count',
+                color_continuous_scale='Blues'
+            )
+            fig_skills.update_layout(
+                showlegend=False,
+                plot_bgcolor='rgba(0,0,0,0)',
+                paper_bgcolor='rgba(0,0,0,0)'
+            )
+            st.plotly_chart(fig_skills, use_container_width=True)
+
+        with col2:
+            st.markdown("### 🏢 Industry Distribution")
+            df_industry = get_sample_industry_data()
+            fig_industry = px.pie(
+                df_industry,
+                values='Count',
+                names='Industry',
+                title='Applications by Industry',
+                hole=0.4,
+                color_discrete_sequence=px.colors.sequential.Blues_r
+            )
+            fig_industry.update_traces(textposition='inside', textinfo='percent+label')
+            st.plotly_chart(fig_industry, use_container_width=True)
+
+        st.divider()
+
+        # === TOP COMPANIES ===
+        st.markdown("### 🎯 Top Target Companies")
+        df_companies = get_sample_company_data()
+        fig_companies = px.bar(
+            df_companies.head(10),
+            x='Applications',
+            y='Company',
             orientation='h',
-            title='Top 10 Technical Skills',
-            color='Count',
-            color_continuous_scale='Blues'
+            title='Companies People Are Applying To',
+            color='Applications',
+            color_continuous_scale='Viridis'
         )
-        fig_skills.update_layout(
+        fig_companies.update_layout(
             showlegend=False,
             plot_bgcolor='rgba(0,0,0,0)',
             paper_bgcolor='rgba(0,0,0,0)'
         )
-        st.plotly_chart(fig_skills, use_container_width=True)
-    
-    with col2:
-        st.markdown("### 🏢 Industry Distribution")
-        df_industry = get_sample_industry_data()
-        
-        fig_industry = px.pie(
-            df_industry,
-            values='Count',
-            names='Industry',
-            title='Applications by Industry',
-            hole=0.4,  # Donut chart
-            color_discrete_sequence=px.colors.sequential.Blues_r
-        )
-        fig_industry.update_traces(textposition='inside', textinfo='percent+label')
-        st.plotly_chart(fig_industry, use_container_width=True)
-    
-    st.divider()
-    
-    # === TOP COMPANIES ===
-    st.markdown("### 🎯 Top Target Companies")
-    df_companies = get_sample_company_data()
-    
-    fig_companies = px.bar(
-        df_companies.head(10),
-        x='Applications',
-        y='Company',
-        orientation='h',
-        title='Companies People Are Applying To',
-        color='Applications',
-        color_continuous_scale='Viridis'
-    )
-    fig_companies.update_layout(
-        showlegend=False,
-        plot_bgcolor='rgba(0,0,0,0)',
-        paper_bgcolor='rgba(0,0,0,0)'
-    )
-    st.plotly_chart(fig_companies, use_container_width=True)
-    
-    st.divider()
-    
-    # === RECENT ACTIVITY ===
-    st.markdown("### 📋 Recent Generations")
-    
-    # Show last 10 entries
-    recent_entries = analytics['history'][-10:][::-1]  # Last 10, reversed
-    
-    for idx, entry in enumerate(recent_entries, 1):
-        with st.expander(f"#{idx} - {entry.get('name', 'Unknown')} - {entry.get('pdf_generated_at', 'N/A')[:10]}"):
-            col1, col2, col3 = st.columns(3)
-            
-            with col1:
-                st.write("**Email:**", entry.get('email', 'N/A'))
-                st.write("**Resume:**", "✅" if entry.get('resume_path') else "❌")
-            
-            with col2:
-                st.write("**Cover Letter:**", "✅" if entry.get('cover_letter_path') else "❌")
-                st.write("**Business Card:**", "✅" if entry.get('business_card_path') else "❌")
-            
-            with col3:
-                if entry.get('resume_path'):
-                    st.write("📄", os.path.basename(entry['resume_path']))
-    
-    # Footer
-    st.divider()
-    st.markdown("""
-    <div style='text-align: center; color: #666; padding: 2rem;'>
-        <p>📊 Resume Automation Analytics Dashboard | Built with Streamlit</p>
-        <p>Last updated: {}</p>
-    </div>
-    """.format(datetime.now().strftime("%Y-%m-%d %H:%M:%S")), unsafe_allow_html=True)
+        st.plotly_chart(fig_companies, use_container_width=True)
+
+        st.divider()
+
+        # === RECENT ACTIVITY ===
+        st.markdown("### 📋 Recent Generations")
+        recent_entries = analytics['history'][-10:][::-1]
+
+        for idx, entry in enumerate(recent_entries, 1):
+            with st.expander(f"#{idx} - {entry.get('name', 'Unknown')} - {entry.get('pdf_generated_at', 'N/A')[:10]}"):
+                col1, col2, col3 = st.columns(3)
+
+                with col1:
+                    st.write("**Email:**", entry.get('email', 'N/A'))
+                    st.write("**Resume:**", "✅" if entry.get('pdf_path') else "❌")
+
+                with col2:
+                    st.write("**Cover Letter:**", "✅" if entry.get('cover_letter_path') else "❌")
+                    st.write("**Business Card:**", "✅" if entry.get('business_card_path') else "❌")
+
+                with col3:
+                    st.write("**Email Sent:**", "✅" if entry.get('email_sent') else "❌")
+
+        # Footer
+        st.divider()
+        st.markdown("""
+        <div style='text-align: center; color: #666; padding: 2rem;'>
+            <p>📊 ResumeLab Intelligence Platform | Built with Streamlit + Mistral AI</p>
+            <p>Last updated: {}</p>
+        </div>
+        """.format(datetime.now().strftime("%Y-%m-%d %H:%M:%S")), unsafe_allow_html=True)
+
 
 if __name__ == "__main__":
     main()
+
+

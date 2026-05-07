@@ -18,13 +18,13 @@ import PyPDF2
 class ResumeAnalyzer:
     """AI-powered resume analyzer using local Mistral via Ollama"""
     
-    def __init__(self, model: str = "mistral"):
+    def __init__(self, model: str = "llama3.2:1b"):
         """
         Initialize the Resume Analyzer
         
         Args:
-            model: Ollama model to use (default: mistral)
-                   Common options: mistral, mistral:latest, mistral:7b
+            model: Ollama model to use (default: llama3.2:1b)
+                   Common options: llama3.2:1b, mistral, qwen2.5:0.5b
         """
         self.model = model
         
@@ -111,6 +111,239 @@ class ResumeAnalyzer:
                 "message": "Failed to analyze resume. Make sure Ollama is running and the model is available."
             }
     
+    def expand_content(self, user_data: Dict) -> Dict:
+        """
+        Use AI to expand and professionalize sparse resume content.
+        
+        Args:
+            user_data: Raw user data dictionary
+            
+        Returns:
+            Dictionary with enriched content
+        """
+        print(f"🧠 AI is professionalizing and expanding the content...")
+        
+        # Prepare a focused subset of data that needs expansion
+        fields_to_expand = {
+            "Professional Summary / Career Objective": user_data.get("Professional Summary / Career Objective", ""),
+            "Project 1 Description *": user_data.get("Project 1 Description *", ""),
+            "Work Description (Key responsibilities and achievements)": user_data.get("Work Description (Key responsibilities and achievements)", ""),
+            "Achievements/Certifications": user_data.get("Achievements/Certifications", "")
+        }
+        
+        # Filter out empty or N/A fields
+        filtered_fields = {k: v for k, v in fields_to_expand.items() if v and v.lower() != 'n/a'}
+        
+        if not filtered_fields:
+            return user_data
+
+        prompt = f"""
+        You are a premium Resume Writer. Your task is to take the following sparse or basic resume descriptions and 
+        transform them into high-impact, professional content.
+        
+        RULES:
+        1. Use powerful action verbs (e.g., "Spearheaded", "Architected", "Optimized").
+        2. Expand short sentences into 3-4 professional bullet points if possible.
+        3. Quantify achievements where it makes sense (even if you have to use placeholders like '[X]%').
+        4. Maintain absolute professional tone.
+        5. DO NOT invent fake companies or names, only enhance the DESCRIPTION of the work provided.
+        6. Return ONLY a JSON object with the exact same keys provided below.
+        
+        DATA TO TRANSFORM:
+        {json.dumps(filtered_fields, indent=2)}
+        
+        Return the enhanced content as a JSON object:
+        """
+        
+        try:
+            response = ollama.chat(
+                model=self.model,
+                messages=[{'role': 'user', 'content': prompt}],
+                format='json'
+            )
+            
+            enhanced_json = json.loads(response['message']['content'])
+            
+            # Merge enhanced content back into user_data
+            enriched_data = user_data.copy()
+            for key, value in enhanced_json.items():
+                if value:
+                    # Robust type handling: if AI returns a list, join it with newlines
+                    if isinstance(value, list):
+                        enriched_data[key] = "\n".join(str(item) for item in value)
+                    else:
+                        enriched_data[key] = str(value)
+                    
+            print("✅ Content successfully expanded and professionalized by AI.")
+            return enriched_data
+            
+        except Exception as e:
+            print(f"⚠️  AI Expansion failed ({e}). Using original content.")
+            return user_data
+
+    def pivot_content_to_job(self, user_data: Dict, job_description: str) -> Dict:
+        """
+        AI-optimized content pivoting: rewrites the resume to match a specific job description.
+        
+        Args:
+            user_data: Raw user data dictionary
+            job_description: The job description text to match against
+            
+        Returns:
+            Dictionary with job-optimized content
+        """
+        print(f"🎯 AI is pivoting and optimizing resume for the job description...")
+        
+        # Focus fields that benefit most from JD matching
+        fields_to_pivot = {
+            "Professional Summary / Career Objective": user_data.get("Professional Summary / Career Objective", ""),
+            "Project 1 Description *": user_data.get("Project 1 Description *", ""),
+            "Work Description (Key responsibilities and achievements)": user_data.get("Work Description (Key responsibilities and achievements)", ""),
+            "Technical Skills * (List key programming languages, software, frameworks, etc.)": user_data.get("Technical Skills * (List key programming languages, software, frameworks, etc.)", "")
+        }
+        
+        prompt = f"""
+        You are an expert ATS (Applicant Tracking System) Strategist and Executive Resume Writer.
+        
+        TASK:
+        Take the user's data and REWRITE it to be a perfect match for the provided Job Description.
+        
+        TARGET JOB DESCRIPTION:
+        {job_description}
+        
+        USER DATA TO PIVOT:
+        {json.dumps(fields_to_pivot, indent=2)}
+        
+        GUIDELINES:
+        1. KEYWORD INJECTION: Identify the most important technical skills and keywords in the Job Description and weave them naturally into the user's summary and bullet points.
+        2. TONE ALIGNMENT: Match the tone of the company described in the JD (e.g., Innovative, Corporate, Technical).
+        3. HONESTY: Do not invent entirely new skills, but REPHRASE existing experience to highlight how it applies to the new role.
+        4. IMPACT: Use the Google XYZ formula for bullet points (Accomplished [X] as measured by [Y], by doing [Z]).
+        5. Return ONLY a JSON object with the exact same keys provided above.
+        """
+        
+        try:
+            response = ollama.chat(
+                model=self.model,
+                messages=[{'role': 'user', 'content': prompt}],
+                format='json'
+            )
+            
+            pivoted_json = json.loads(response['message']['content'])
+            
+            # Merge pivoted content back into user_data
+            optimized_data = user_data.copy()
+            for key, value in pivoted_json.items():
+                if value:
+                    if isinstance(value, list):
+                        optimized_data[key] = "\n".join(str(item) for item in value)
+                    else:
+                        optimized_data[key] = str(value)
+                    
+            print("🚀 Resume highly optimized for the target job description!")
+            return optimized_data
+            
+        except Exception as e:
+            print(f"⚠️  Job Optimization failed ({e}). Reverting to standard expansion.")
+            return self.expand_content(user_data)
+
+    def tailor_resume_text(self, resume_text: str, job_description: str) -> str:
+        """
+        AI-optimized content pivoting: rewrites raw resume text to match a specific job description.
+        
+        Args:
+            resume_text: Raw resume text
+            job_description: The job description text to match against
+            
+        Returns:
+            String with job-optimized resume content
+        """
+        print(f"🎯 AI is tailoring the raw resume text for the job description...")
+        
+        prompt = f"""
+        You are an expert ATS (Applicant Tracking System) Strategist and Executive Resume Writer.
+        
+        TASK:
+        Take the provided RESUME text and REWRITE the bullet points, achievements, and professional summary to perfectly match the provided JOB DESCRIPTION.
+        
+        TARGET JOB DESCRIPTION:
+        {job_description}
+        
+        CURRENT RESUME TEXT:
+        {resume_text}
+        
+        GUIDELINES:
+        1. KEYWORD INJECTION: Identify the most important technical skills and keywords in the Job Description and weave them naturally into the resume text.
+        2. TONE ALIGNMENT: Match the tone of the company described in the JD.
+        3. HONESTY: Do not invent entirely new skills, but REPHRASE existing experience to highlight how it applies to the new role.
+        4. IMPACT: Use the Google XYZ formula for bullet points (Accomplished [X] as measured by [Y], by doing [Z]).
+        5. RETURN ONLY THE REWRITTEN RESUME TEXT. Do not include any introductory or concluding conversational text. Format the output professionally.
+        """
+        
+        try:
+            response = ollama.chat(
+                model=self.model,
+                messages=[{'role': 'user', 'content': prompt}]
+            )
+            
+            tailored_text = response['message']['content']
+            print("🚀 Resume text highly optimized for the target job description!")
+            return tailored_text
+            
+        except Exception as e:
+            print(f"⚠️  Job Optimization failed ({e}). Returning original text.")
+            return resume_text
+
+    def generate_interview_questions(self, resume_text: str, job_description: str) -> list:
+        """
+        Generates 5 tailored interview questions based on the gap between the resume and JD.
+        
+        Args:
+            resume_text: Raw resume text
+            job_description: The job description text to match against
+            
+        Returns:
+            List of dictionaries containing question and strategy
+        """
+        print(f"🎤 AI is generating tailored interview questions...")
+        
+        prompt = f"""
+        You are an expert Technical Recruiter and Hiring Manager.
+        
+        TASK:
+        Analyze the gap between the candidate's RESUME and the TARGET JOB DESCRIPTION. Generate exactly 5 highly relevant interview questions that the hiring manager is likely to ask this specific candidate.
+        
+        TARGET JOB DESCRIPTION:
+        {job_description}
+        
+        CURRENT RESUME TEXT:
+        {resume_text}
+        
+        GUIDELINES:
+        1. Focus on the gaps or the most critical requirements in the JD that the candidate needs to strongly defend.
+        2. Include both technical/hard skill questions and behavioral questions.
+        3. Provide a brief "strategy" for how the candidate should answer each question.
+        4. RETURN EXACTLY A JSON ARRAY of 5 objects, where each object has a "question" string and a "strategy" string.
+        """
+        
+        try:
+            response = ollama.chat(
+                model=self.model,
+                messages=[{'role': 'user', 'content': prompt}],
+                format='json'
+            )
+            
+            questions_data = json.loads(response['message']['content'])
+            if isinstance(questions_data, dict) and len(questions_data.keys()) == 1:
+                # Sometimes models wrap array in a dict like {"questions": [...]}
+                questions_data = list(questions_data.values())[0]
+            
+            return questions_data if isinstance(questions_data, list) else []
+            
+        except Exception as e:
+            print(f"⚠️  Interview Prep Generation failed ({e}).")
+            return []
+
     def _build_analysis_prompt(self, resume_text: str, job_description: str) -> str:
         """Build comprehensive prompt for Mistral AI analysis"""
         
