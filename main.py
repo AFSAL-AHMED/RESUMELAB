@@ -17,13 +17,15 @@ import hashlib
 from datetime import datetime
 import gspread
 from google.oauth2.service_account import Credentials
+from email_sender import EmailSender
+from resume_analyzer import ResumeAnalyzer  # New AI integration
 
 # Fix Unicode encoding for Windows console
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding='utf-8')
 
 # ============ CONFIGURATION ============
-TEMPLATE_PATH = "templates/resume_template.tex"  # Default/Professional template
+TEMPLATE_PATH = "templates/resume_template.tex"  # Original Professional template as requested
 OUTPUT_DIR = "resumes"
 COVER_LETTER_DIR = "resumes"  # Save cover letters in same directory
 BUSINESS_CARD_DIR = "resumes"  # Save business cards in same directory
@@ -35,9 +37,10 @@ RESUME_TEMPLATES = {
     "classic": "templates/classic_template.tex",
     "ats": "templates/ats_template.tex",
     "ats-friendly": "templates/ats_template.tex",  # Alias
-    "professional": "templates/resume_template.tex"  # Current/default template
+    "professional": "templates/resume_template.tex", # Original Professional
+    "p1": "templates/p1_template.tex"  # High-end serif/Times design
 }
-DEFAULT_TEMPLATE = "ats"  # Safe default for maximum compatibility
+DEFAULT_TEMPLATE = "professional"  # Set to Professional (Latin Modern font)
 CREDENTIALS_FILE = "credentials.json"
 SHEET_NAME = "AI Resume Builder Intake (Responses)"
 TRACKING_LOG = "resume_tracking.json"  # Tracks all processed entries
@@ -80,6 +83,14 @@ PLACEHOLDER_MAP = {
     "Tech Stack Used * (for Project 1)": "<<PROJECT1_TECH>>",
     "Project 1 Description *": "<<PROJECT1_DESCRIPTION>>",
     "Project Links * (Live URL or GitHub Repository for Project 1)": "<<PROJECT1_LINK>>",
+    "Project 2 Name (Optional)": "<<PROJECT2_NAME>>",
+    "Tech Stack used (for project 2)": "<<PROJECT2_TECH>>",
+    "project 2 Description": "<<PROJECT2_DESCRIPTION>>",
+    "Project Links (Live URL or GitHub Repository for Project 2)": "<<PROJECT2_LINK>>",
+    "Project 3 Name (Optional)": "<<PROJECT3_NAME>>",
+    "Tech Stack used (for project 3)": "<<PROJECT3_TECH>>",
+    "project 3 Description": "<<PROJECT3_DESCRIPTION>>",
+    "Project Links (Live URL or GitHub Repository for Project 3)": "<<PROJECT3_LINK>>",
     "Role": "<<ROLE>>",
     "Company Name": "<<COMPANY_NAME>>",
     "Work Description (Key responsibilities and achievements)": "<<WORK_DESCRIPTION>>",
@@ -146,6 +157,7 @@ def add_to_tracking_log(tracking_log, entry_id, user_data, pdf_path, cover_lette
         "pdf_path": pdf_path,
         "cover_letter_path": cover_letter_path if cover_letter_path else None,
         "business_card_path": business_card_path if business_card_path else None,
+        "email_sent": False,
         "status": "success"
     }
     tracking_log["resume_history"].append(history_entry)
@@ -173,16 +185,17 @@ def show_tracking_summary(tracking_log):
     print(f"\n📁 Total Resumes Generated: {len(history)}")
     print(f"📝 Cover Letters Generated: {cover_letters_count}")
     print(f"🎴 Business Cards Generated: {business_cards_count}\n")
-    print("-"*90)
-    print(f"{'#':<4} {'Name':<25} {'Email':<30} {'Cover Letter':<15} {'Business Card':<15}")
-    print("-"*90)
+    print("-"*120)
+    print(f"{'#':<4} {'Name':<25} {'Email':<30} {'Cover Letter':<15} {'Business Card':<15} {'Email Sent':<10}")
+    print("-"*120)
     
     for i, entry in enumerate(history, 1):
         name = entry.get("name", "Unknown")[:24]
         email = entry.get("email", "")[:29]
         has_cover = "✅ Yes" if entry.get("cover_letter_path") else "❌ No"
         has_card = "✅ Yes" if entry.get("business_card_path") else "❌ No"
-        print(f"{i:<4} {name:<25} {email:<30} {has_cover:<15} {has_card:<15}")
+        email_status = "✅ Sent" if entry.get("email_sent") else "❌ No"
+        print(f"{i:<4} {name:<25} {email:<30} {has_cover:<15} {has_card:<15} {email_status:<10}")
     
     print("-"*90)
     print(f"\n📂 All PDFs saved in: {os.path.abspath(OUTPUT_DIR)}")
@@ -309,6 +322,37 @@ def fill_template(user_data, template_path=None):
     
     filled_content = template_content
     
+    # DYNAMIC SECTION REMOVAL
+    # Define which markers correspond to which user data keys
+    import re
+    SECTION_MAPPING = {
+        "PROJECTS": "Project 1 Name *",
+        "PROJECT2": "project 2 Description",
+        "PROJECT3": "project 3 Description",
+        "EXPERIENCE": "Company Name",
+        "ACHIEVEMENTS": "Achievements/Certifications",
+        "INTERESTS": "Interests/Hobbies",
+        "LINKEDIN": "LinkedIn Profile URL",
+        "GITHUB": "GitHub Profile URL"
+    }
+    
+    for section_key, user_key in SECTION_MAPPING.items():
+        value = user_data.get(user_key, "")
+        
+        # Robust type handling: convert lists/non-strings to string
+        if isinstance(value, list):
+            value = "\n".join(str(item) for item in value)
+        else:
+            value = str(value)
+            
+        value = value.strip()
+        # If value is missing, empty, or 'N/A', remove the entire section block
+        if not value or value.lower() == 'n/a':
+            # Updated pattern to be more flexible with spaces and handle the LaTeX markers exactly
+            pattern = rf"%\s*%\s*SECTION_START:{section_key}%.*?%\s*%\s*SECTION_END:{section_key}%"
+            filled_content = re.sub(pattern, "", filled_content, flags=re.DOTALL)
+            print(f"🧹 Removed empty section: {section_key}")
+
     # Replace each placeholder with corresponding data
     for sheet_column, placeholder in PLACEHOLDER_MAP.items():
         value = user_data.get(sheet_column, "")
@@ -316,10 +360,19 @@ def fill_template(user_data, template_path=None):
         # Handle empty values with a placeholder text
         if not value or str(value).strip() == "":
             value = "N/A"
+            
+        # Clean URLs to prevent layout breaking
+        if placeholder in ["<<LINKEDIN>>", "<<GITHUB>>"]:
+            value = str(value).split('?')[0]  # Remove tracking params
+            if value.endswith('/'): value = value[:-1]  # Remove trailing slash
         
         # Escape special LaTeX characters
         escaped_value = escape_latex(value)
         
+        # Final safety check: if value is still N/A for a placeholder, make it empty
+        if escaped_value == "N/A":
+            escaped_value = ""
+            
         filled_content = filled_content.replace(placeholder, escaped_value)
         
     return filled_content
@@ -419,40 +472,10 @@ def select_resume_template(user_data):
     Returns:
         Path to selected LaTeX template file
     """
-    # Check if user specified a template preference
-    template_choice = user_data.get("Template Preference", "").strip().lower()
-    
-    # Map user-friendly names to template keys
-    template_mapping = {
-        "modern": "modern",
-        "classic": "classic",
-        "ats-friendly": "ats",
-        "ats friendly": "ats",
-        "professional": "professional",
-        "default": DEFAULT_TEMPLATE,
-        "": DEFAULT_TEMPLATE  # Empty means use default
-    }
-    
-    # If user chose a template, use it
-    if template_choice in template_mapping:
-        template_key = template_mapping[template_choice]
-        template_path = RESUME_TEMPLATES.get(template_key, RESUME_TEMPLATES[DEFAULT_TEMPLATE])
-        print(f"📄 Using user-selected template: {template_choice.upper() or 'ATS-Friendly (default)'}")
-        return template_path
-    
-    # Otherwise, auto-select based on industry (if available)
-    industry = user_data.get("Industry Type", "").strip()
-    
-    if industry in ["Technology/IT", "Startup", "Software"]:
-        print(f"🎨 Auto-selected MODERN template for industry: {industry}")
-        return RESUME_TEMPLATES["modern"]
-    elif industry in ["Banking", "Finance", "Legal", "Government"]:
-        print(f"🏛️  Auto-selected CLASSIC template for industry: {industry}")
-        return RESUME_TEMPLATES["classic"]
-    else:
-        # Default to ATS-friendly (safest option)
-        print(f"📋 Using ATS-FRIENDLY template (safe default)")
-        return RESUME_TEMPLATES[DEFAULT_TEMPLATE]
+    # FORCED STANDARDIZATION: Always use the original Professional template
+    # This ensures consistency with the clean high-end design you shared first.
+    print(f"✨ Using standardized PROFESSIONAL template for all users")
+    return RESUME_TEMPLATES["professional"]
 
 
 def generate_resume(user_data):
@@ -462,10 +485,24 @@ def generate_resume(user_data):
     print(f"📄 Generating resume for: {name}")
     print('='*50)
     
+    # Initialize AI Analyzer for content expansion
+    # Only use AI if requested (check if 'no-ai' is in command line)
+    use_ai = "no-ai" not in [arg.lower() for arg in sys.argv]
+    
+    if use_ai:
+        try:
+            analyzer = ResumeAnalyzer()
+            # PRO-STEP: AI-Enhanced Content Expansion
+            user_data = analyzer.expand_content(user_data)
+        except Exception as e:
+            print(f"⚠️  AI initialization failed: {e}. Proceeding with original data.")
+    else:
+        print("⚡ Skipping AI content expansion (No-AI mode enabled).")
+
     # Step 1: Select appropriate template
     template_path = select_resume_template(user_data)
     
-    # Step 2: Fill the selected template
+    # Step 2: Fill the selected template (includes dynamic section removal)
     filled_content = fill_template(user_data, template_path)
     
     # Step 3: Compile to PDF
@@ -641,6 +678,10 @@ def main():
     # Load tracking log
     tracking_log = load_tracking_log()
     already_processed = len(tracking_log["processed_entries"])
+    
+    # Initialize Email Sender
+    email_sender = EmailSender()
+    
     print(f"📋 Previously processed entries: {already_processed}")
     
     # Fetch data from Google Sheets
@@ -699,8 +740,20 @@ def main():
                     print(f"✅ Business card generated: {business_card_path}")
             
             if pdf_path:
+                # Prepare all attachments for email
+                attachments = [pdf_path]
+                if cover_letter_path: attachments.append(cover_letter_path)
+                if business_card_path: attachments.append(business_card_path)
+                
+                # Send Email
+                email_sent = email_sender.send_resume_email(user_data, attachments)
+                
                 # Add to tracking log
                 tracking_log = add_to_tracking_log(tracking_log, entry_id, user_data, pdf_path, cover_letter_path, business_card_path)
+                
+                # Update email status in the last entry
+                tracking_log["resume_history"][-1]["email_sent"] = email_sent
+                
                 save_tracking_log(tracking_log)
                 successful += 1
             else:
@@ -720,7 +773,6 @@ def main():
     
     # Show full tracking dashboard
     show_tracking_summary(tracking_log)
-
 
 def show_history():
     """Standalone function to view resume generation history."""
@@ -744,6 +796,163 @@ def show_history():
             print(f"     📄 File: {entry.get('pdf_path', 'N/A')}")
             print()
 
+def send_pending_emails():
+    """Scan history and send emails that haven't been sent yet."""
+    print("\n" + "="*70)
+    print("📧 SENDING PENDING EMAILS")
+    print("="*70)
+    
+    tracking_log = load_tracking_log()
+    history = tracking_log.get("resume_history", [])
+    
+    if not history:
+        print("📭 No resume history found.")
+        return
+        
+    pending = [entry for entry in history if not entry.get("email_sent")]
+    
+    if not pending:
+        print("✨ All resumes have already been emailed!")
+        return
+        
+    print(f"📧 Found {len(pending)} pending emails to send.\n")
+    
+    email_sender = EmailSender()
+    successful = 0
+    failed = 0
+    
+    for i, entry in enumerate(pending, 1):
+        name = entry.get("name", "Unknown")
+        email = entry.get("email", "")
+        print(f"[{i}/{len(pending)}] Processing: {name} ({email})")
+        
+        # Collect existing attachments
+        attachments = []
+        possible_paths = [
+            entry.get("pdf_path"),
+            entry.get("cover_letter_path"),
+            entry.get("business_card_path")
+        ]
+        
+        for p in possible_paths:
+            if p and os.path.exists(p):
+                attachments.append(p)
+                
+        if not email or "@" not in email:
+            print(f"❌ Invalid email address: {email}. Skipping.")
+            failed += 1
+            continue
+            
+        if not attachments:
+            print(f"❌ No PDF files found for {name}. Skipping.")
+            failed += 1
+            continue
+            
+        # Prepare user_data for EmailSender (needs 'Email *' and 'Full Name *')
+        user_data = {
+            "Full Name *": name,
+            "Email *": email
+        }
+        
+        success = email_sender.send_resume_email(user_data, attachments)
+        
+        if success:
+            # Update the specific entry in the full history list
+            for full_entry in history:
+                if full_entry.get("id") == entry.get("id"):
+                    full_entry["email_sent"] = True
+                    break
+            successful += 1
+        else:
+            failed += 1
+        
+        # Brief pause between emails
+        import time
+        time.sleep(1)
+            
+    # Save updated tracking log
+    save_tracking_log(tracking_log)
+    
+    print("\n" + "="*70)
+    print("📊 EMAIL SUMMARY")
+    print("="*70)
+    print(f"✅ Successful: {successful}")
+    print(f"❌ Failed: {failed}")
+    print("="*70)
+
+
+def resend_resumes():
+    """Select specific users from the sheet and re-send their resumes."""
+    print("\n" + "="*70)
+    print("🔄 RESUME RE-SEND ASSISTANT")
+    print("="*70)
+    
+    # 1. Fetch data
+    all_rows = fetch_google_sheets_data()
+    if not all_rows:
+        return
+        
+    # 2. Display numbered list
+    print(f"{'S.No':<6} {'Name':<25} {'Email':<30}")
+    print("-" * 65)
+    for i, row in enumerate(all_rows, 1):
+        name = row.get("Full Name *", "Unknown")[:24]
+        email = row.get("Email *", "N/A")[:29]
+        print(f"{i:<6} {name:<25} {email:<30}")
+    
+    # 3. Get user selection
+    print("\n" + "-" * 70)
+    selection = input("\nEnter the Serial Numbers to re-send (e.g., '1' or '1, 3, 5') or 'q' to quit: ")
+    
+    if selection.lower() == 'q':
+        return
+        
+    try:
+        # Parse selection
+        indices = [int(x.strip()) - 1 for x in selection.split(",")]
+        selected_rows = [all_rows[i] for i in indices if 0 <= i < len(all_rows)]
+        
+        if not selected_rows:
+            print("❌ No valid selections made.")
+            return
+            
+        print(f"\n♻️  Re-processing {len(selected_rows)} selected entries...")
+        
+        # 4. Process selected rows
+        tracking_log = load_tracking_log()
+        email_sender = EmailSender()
+        
+        for row in selected_rows:
+            name = row.get("Full Name *", "Unknown")
+            # Always use the current template logic (standardized)
+            pdf_path = generate_resume(row)
+            
+            if pdf_path:
+                print(f"✅ Re-generated resume for {name}")
+                # Send email
+                success = email_sender.send_resume_email(row, [pdf_path])
+                if success:
+                    print(f"📧 Re-sent email to {row.get('Email *')}")
+                    # Update tracking (since it's a resend, we don't necessarily need to add a new ID, 
+                    # but we mark the email as sent in history if found)
+                    for entry in tracking_log["resume_history"]:
+                        if entry.get("email") == row.get("Email *"):
+                            entry["email_sent"] = True
+                            entry["pdf_path"] = pdf_path
+                            break
+                else:
+                    print(f"❌ Failed to send email to {name}")
+            else:
+                print(f"❌ Failed to generate resume for {name}")
+                
+        save_tracking_log(tracking_log)
+        print("\n✨ Selected resumes have been re-processed and sent!")
+        
+    except ValueError:
+        print("❌ Invalid input. Please enter numbers separated by commas.")
+    except Exception as e:
+        print(f"❌ An error occurred: {e}")
+
 
 def reset_tracking():
     """Reset the tracking log (use with caution!)."""
@@ -764,8 +973,14 @@ if __name__ == "__main__":
             show_history()
         elif command == "reset":
             reset_tracking()
+        elif command == "email":
+            send_pending_emails()
+        elif command == "no-ai":
+            main() # main() will handle the 'no-ai' check via sys.argv
+        elif command == "resend":
+            resend_resumes()
         else:
             print(f"Unknown command: {command}")
-            print("Available commands: history, reset")
+            print("Available commands: history, reset, email, no-ai, resend")
     else:
         main()

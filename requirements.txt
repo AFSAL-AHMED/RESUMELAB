@@ -7,3 +7,10 @@ plotly
 matplotlib
 PyPDF2
 ollama
+python-dotenv
+# --- PEP Certificate Pipeline ---
+qrcode[pil]
+Pillow
+reportlab
+requests
+google-api-python-client

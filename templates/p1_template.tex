@@ -1,0 +1,124 @@
+%-------------------------
+% Professional Resume Template
+% Author: AI Resume Builder
+% Note: Uses only basic LaTeX packages for maximum compatibility
+%-------------------------
+
+\documentclass[11pt,a4paper]{article}
+
+% Packages (all commonly available)
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times} % Using Times for a more premium, high-end serif look
+\usepackage[margin=0.75in]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{parskip}
+
+% Colors
+\definecolor{primary}{RGB}{0, 79, 144}
+\definecolor{secondary}{RGB}{64, 64, 64}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=primary
+}
+
+% Section formatting
+\titleformat{\section}{\Large\bfseries\color{primary}}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{12pt}{8pt}
+
+% Custom commands
+\newcommand{\resumename}[1]{\centerline{\Huge\bfseries #1}\vspace{2pt}}
+\newcommand{\contact}[1]{\centerline{\small #1}\vspace{4pt}}
+
+\begin{document}
+
+% ============ HEADER ============
+\resumename{<<FULL_NAME>>}
+\contact{
+    Phone: <<PHONE>> \quad
+    Email: \href{mailto:<<EMAIL>>}{<<EMAIL>>}
+}
+\contact{
+    % %SECTION_START:LINKEDIN%
+    LinkedIn: \href{<<LINKEDIN>>}{<<LINKEDIN>>}
+    % %SECTION_END:LINKEDIN%
+    % %SECTION_START:GITHUB%
+    \quad GitHub: \href{<<GITHUB>>}{<<GITHUB>>}
+    % %SECTION_END:GITHUB%
+}
+
+% ============ PROFESSIONAL SUMMARY ============
+\section{Professional Summary}
+<<PROFESSIONAL_SUMMARY>>
+
+% ============ EDUCATION ============
+\section{Education}
+\textbf{<<DEGREE>>} \hfill <<YEAR_OF_PASSING>> \\
+<<COLLEGE_NAME>> \hfill CGPA: <<CGPA>>
+
+% ============ TECHNICAL SKILLS ============
+\section{Technical Skills}
+\begin{itemize}[leftmargin=*, nosep]
+    \item \textbf{Technical:} <<TECHNICAL_SKILLS>>
+    \item \textbf{Soft Skills:} <<SOFT_SKILLS>>
+    \item \textbf{Languages:} <<LANGUAGES>>
+\end{itemize}
+
+% %SECTION_START:PROJECTS%
+% ============ PROJECTS ============
+\section{Projects}
+\textbf{<<PROJECT1_NAME>>} \hfill \href{<<PROJECT1_LINK>>}{View Project} \\
+\textit{Tech Stack: <<PROJECT1_TECH>>}
+\begin{itemize}[leftmargin=*, nosep]
+    \item <<PROJECT1_DESCRIPTION>>
+\end{itemize}
+
+% %SECTION_START:PROJECT2%
+\vspace{6pt}
+\textbf{<<PROJECT2_NAME>>} \hfill \href{<<PROJECT2_LINK>>}{View Project} \\
+\textit{Tech Stack: <<PROJECT2_TECH>>}
+\begin{itemize}[leftmargin=*, nosep]
+    \item <<PROJECT2_DESCRIPTION>>
+\end{itemize}
+% %SECTION_END:PROJECT2%
+
+% %SECTION_START:PROJECT3%
+\vspace{6pt}
+\textbf{<<PROJECT3_NAME>>} \hfill \href{<<PROJECT3_LINK>>}{View Project} \\
+\textit{Tech Stack: <<PROJECT3_TECH>>}
+\begin{itemize}[leftmargin=*, nosep]
+    \item <<PROJECT3_DESCRIPTION>>
+\end{itemize}
+% %SECTION_END:PROJECT3%
+% %SECTION_END:PROJECTS%
+
+% %SECTION_START:EXPERIENCE%
+% ============ EXPERIENCE ============
+\section{Experience}
+\textbf{<<ROLE>>} \hfill <<COMPANY_NAME>> \\
+\begin{itemize}[leftmargin=*, nosep]
+    \item <<WORK_DESCRIPTION>>
+\end{itemize}
+% %SECTION_END:EXPERIENCE%
+
+% %SECTION_START:ACHIEVEMENTS%
+% ============ ACHIEVEMENTS ============
+\section{Achievements \& Certifications}
+\begin{itemize}[leftmargin=*, nosep]
+    \item <<ACHIEVEMENTS>>
+\end{itemize}
+% %SECTION_END:ACHIEVEMENTS%
+
+% %SECTION_START:INTERESTS%
+% ============ INTERESTS ============
+\section{Interests}
+<<INTERESTS>>
+% %SECTION_END:INTERESTS%
+
+\end{document}

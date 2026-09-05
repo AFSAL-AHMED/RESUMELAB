@@ -1,0 +1,7 @@
+📊 Connecting to Google Sheets...
+
+⚠️  Duplicate column headers detected!
+   Using workaround to handle duplicate headers...
+✅ Found 27 total response(s) in the sheet.
+
+["Timestamp", "Full Name *", "Email *", "Phone Number", "LinkedIn Profile URL", "GitHub Profile URL", "Professional Summary / Career Objective", "Degree *", "College Name *", "Year of Passing", "CGPA/Percentage", "Technical Skills * (List key programming languages, software, frameworks, etc.)", "Soft Skills (e.g., Communication, Teamwork, Leadership)", "Project 1 Name *", "Project 1 Description *", "Tech Stack Used * (for Project 1)", "Project Links * (Live URL or GitHub Repository for Project 1)", "Company Name", "Role", "Work Description (Key responsibilities and achievements)", "Achievements/Certifications", "Languages Known (e.g., English, Spanish, Hindi)", "Interests/Hobbies", "Legal Consent *", "Enable Cover Letter?", "Target Company Name", "Target Position/Job Title", "Industry Type", "Company Interest( Why are you interested in this company?)", "Key Achievements(List 2-3 specific achievements or experiences most relevant to this position)", "Additional Notes", "Choose Your Resume Template", "project 2 Description", "Tech Stack used (for project 2)", "project 3 Description", "Tech Stack used (for project 3)"]

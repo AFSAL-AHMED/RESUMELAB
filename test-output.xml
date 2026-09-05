@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="40.851" timestamp="2026-04-06T11:26:30.126855" hostname="Riyazs-PC"><testcase classname="pytest" name="internal" time="0.000"><error message="internal error">Traceback (most recent call last):
+  File "C:\Users\RIYAZ\AppData\Local\Programs\Python\Python311\Lib\site-packages\_pytest\main.py", line 271, in wrap_session
+    session.exitstatus = doit(config, session) or 0
+                         ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RIYAZ\AppData\Local\Programs\Python\Python311\Lib\site-packages\_pytest\main.py", line 324, in _main
+    config.hook.pytest_collection(session=session)
+  File "C:\Users\RIYAZ\AppData\Local\Programs\Python\Python311\Lib\site-packages\pluggy\_hooks.py", line 493, in __call__
+    return self._hookexec(self.name, self._hookimpls, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RIYAZ\AppData\Local\Programs\Python\Python311\Lib\site-packages\pluggy\_manager.py", line 115, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RIYAZ\AppData\Local\Programs\Python\Python311\Lib\site-packages\pluggy\_callers.py", line 152, in _multicall
+    return outcome.get_result()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RIYAZ\AppData\Local\Programs\Python\Python311\Lib\site-packages\pluggy\_result.py", line 114, in get_result
+    raise exc.with_traceback(exc.__traceback__)
+  File "C:\Users\RIYAZ\AppData\Local\Programs\Python\Python311\Lib\site-packages\pluggy\_callers.py", line 77, in _multicall
+    res = hook_impl.function(*args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RIYAZ\AppData\Local\Programs\Python\Python311\Lib\site-packages\_pytest\main.py", line 335, in pytest_collection
+    session.perform_collect()
+  File "C:\Users\RIYAZ\AppData\Local\Programs\Python\Python311\Lib\site-packages\_pytest\main.py", line 677, in perform_collect
+    self.config.pluginmanager.check_pending()
+  File "C:\Users\RIYAZ\AppData\Local\Programs\Python\Python311\Lib\site-packages\pluggy\_manager.py", line 370, in check_pending
+    raise PluginValidationError(
+pluggy._manager.PluginValidationError: unknown hook 'pytest_warning_captured' in plugin &lt;module 'pytest_buildkite' from 'C:\\Users\\RIYAZ\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\pytest_buildkite\\__init__.py'&gt;</error></testcase></testsuite></testsuites>

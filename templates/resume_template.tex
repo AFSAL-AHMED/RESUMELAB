@@ -9,7 +9,7 @@
 % Packages (all commonly available)
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
+\usepackage{lmodern} % Restore the standard LaTeX serif font as requested
 \usepackage[margin=0.75in]{geometry}
 \usepackage{hyperref}
 \usepackage{xcolor}
@@ -45,8 +45,12 @@
     Email: \href{mailto:<<EMAIL>>}{<<EMAIL>>}
 }
 \contact{
-    LinkedIn: \href{<<LINKEDIN>>}{LinkedIn Profile} \quad
-    GitHub: \href{<<GITHUB>>}{GitHub Profile}
+    % %SECTION_START:LINKEDIN%
+    LinkedIn: \href{<<LINKEDIN>>}{<<LINKEDIN>>}
+    % %SECTION_END:LINKEDIN%
+    % %SECTION_START:GITHUB%
+    \quad GitHub: \href{<<GITHUB>>}{<<GITHUB>>}
+    % %SECTION_END:GITHUB%
 }
 
 % ============ PROFESSIONAL SUMMARY ============
@@ -66,6 +70,7 @@
     \item \textbf{Languages:} <<LANGUAGES>>
 \end{itemize}
 
+% %SECTION_START:PROJECTS%
 % ============ PROJECTS ============
 \section{Projects}
 \textbf{<<PROJECT1_NAME>>} \hfill \href{<<PROJECT1_LINK>>}{View Project} \\
@@ -74,21 +79,46 @@
     \item <<PROJECT1_DESCRIPTION>>
 \end{itemize}
 
+% %SECTION_START:PROJECT2%
+\vspace{6pt}
+\textbf{<<PROJECT2_NAME>>} \hfill \href{<<PROJECT2_LINK>>}{View Project} \\
+\textit{Tech Stack: <<PROJECT2_TECH>>}
+\begin{itemize}[leftmargin=*, nosep]
+    \item <<PROJECT2_DESCRIPTION>>
+\end{itemize}
+% %SECTION_END:PROJECT2%
+
+% %SECTION_START:PROJECT3%
+\vspace{6pt}
+\textbf{<<PROJECT3_NAME>>} \hfill \href{<<PROJECT3_LINK>>}{View Project} \\
+\textit{Tech Stack: <<PROJECT3_TECH>>}
+\begin{itemize}[leftmargin=*, nosep]
+    \item <<PROJECT3_DESCRIPTION>>
+\end{itemize}
+% %SECTION_END:PROJECT3%
+% %SECTION_END:PROJECTS%
+
+% %SECTION_START:EXPERIENCE%
 % ============ EXPERIENCE ============
 \section{Experience}
 \textbf{<<ROLE>>} \hfill <<COMPANY_NAME>> \\
 \begin{itemize}[leftmargin=*, nosep]
     \item <<WORK_DESCRIPTION>>
 \end{itemize}
+% %SECTION_END:EXPERIENCE%
 
+% %SECTION_START:ACHIEVEMENTS%
 % ============ ACHIEVEMENTS ============
 \section{Achievements \& Certifications}
 \begin{itemize}[leftmargin=*, nosep]
     \item <<ACHIEVEMENTS>>
 \end{itemize}
+% %SECTION_END:ACHIEVEMENTS%
 
+% %SECTION_START:INTERESTS%
 % ============ INTERESTS ============
 \section{Interests}
 <<INTERESTS>>
+% %SECTION_END:INTERESTS%
 
 \end{document}

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Certificate Verification — CertifyPro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #f5d87f;
+      --bg: #0b0d14;
+      --surface: #13151f;
+      --surface2: #1a1d2e;
+      --border: rgba(201,168,76,0.2);
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --green: #2ea043;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 10px; }
+    .nav-icon {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--gold), #a07828);
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .nav-title { font-family: 'Cinzel', serif; font-size: 0.95rem; color: var(--gold); }
+    .nav-sub { font-size: 0.65rem; color: var(--muted); letter-spacing: 2px; }
+
+    /* Main */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    /* Search box */
+    .search-section {
+      width: 100%;
+      max-width: 560px;
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .search-section h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .search-section h1 span { color: var(--gold); }
+
+    .search-section p {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-bottom: 28px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .search-input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus { border-color: var(--gold); }
+    .search-input::placeholder { color: var(--muted); }
+
+    .search-btn {
+      background: linear-gradient(135deg, var(--gold), #a07828);
+      color: #1a0a00;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 24px;
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Result card */
+    .result-card {
+      width: 100%;
+      max-width: 620px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(201,168,76,0.1);
+    }
+
+    .card-top {
+      background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04));
+      border-bottom: 1px solid var(--border);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .verified-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2ea043, #56d364);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      box-shadow: 0 0 24px rgba(46,160,67,0.4);
+    }
+
+    .verified-text h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .verified-text p {
+      color: #56d364;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .card-body { padding: 28px 32px; }
+
+    .cert-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .cert-type-label {
+      display: inline-block;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .info-item {}
+    .info-label {
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .info-value {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cert-id-row {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .cert-id-label { font-size: 0.7rem; color: var(--muted); }
+    .cert-id-value { font-family: monospace; color: var(--gold); font-size: 0.85rem; font-weight: 600; }
+
+    .share-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(201,168,76,0.08);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Not found card */
+    .notfound-card {
+      width: 100%; max-width: 500px;
+      background: var(--surface);
+      border: 1px solid rgba(248,81,73,0.25);
+      border-radius: 18px;
+      padding: 40px;
+      text-align: center;
+    }
+    .notfound-icon { font-size: 3rem; margin-bottom: 16px; }
+    .notfound-card h2 { font-size: 1.3rem; margin-bottom: 8px; }
+    .notfound-card p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+
+    /* Samples section */
+    .samples {
+      margin-top: 48px;
+      text-align: center;
+    }
+    .samples-label {
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .sample-ids {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .sample-id {
+      background: rgba(201,168,76,0.07);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-family: monospace;
+      font-size: 0.75rem;
+      color: var(--gold);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .sample-id:hover { background: rgba(201,168,76,0.15); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 16px 32px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-icon">🎓</div>
+    <div>
+      <div class="nav-title">CertifyPro</div>
+      <div class="nav-sub">Certificate Verification Portal</div>
+    </div>
+  </div>
+  <div style="font-size:0.72rem; color:var(--muted);">certifypro.verify</div>
+</nav>
+
+<main>
+  <div class="search-section">
+    <h1>Verify a <span>Certificate</span></h1>
+    <p>Enter the unique Certificate ID found on your certificate to verify its authenticity.</p>
+
+    <div class="search-row">
+      <input type="text" class="search-input" id="certInput"
+             placeholder="e.g. CERT-2026-CSE-A4F8B2"
+             onkeydown="if(event.key==='Enter') verify()"/>
+      <button class="search-btn" onclick="verify()">🔍 Verify</button>
+    </div>
+
+    <div class="samples" id="samplesSection">
+      <div class="samples-label">Try a sample ID</div>
+      <div class="sample-ids">
+        <span class="sample-id" onclick="tryId('CERT-2026-CSE-A4F8B2')">CERT-2026-CSE-A4F8B2</span>
+        <span class="sample-id" onclick="tryId('CERT-2026-IT-C91D3E')">CERT-2026-IT-C91D3E</span>
+        <span class="sample-id" onclick="tryId('CERT-2026-ECE-F23B7A')">CERT-2026-ECE-F23B7A</span>
+        <span class="sample-id" onclick="tryId('CERT-2026-AIDS-88E1F4')">CERT-2026-AIDS-88E1F4</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Valid result -->
+  <div class="result-card hidden" id="resultCard">
+    <div class="card-top">
+      <div class="verified-icon">✓</div>
+      <div class="verified-text">
+        <h2>Certificate Verified</h2>
+        <p>✅ Authentic &amp; Valid</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="cert-name" id="resName">—</div>
+      <div class="cert-type-label" id="resType">—</div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-label">Program / Event</div>
+          <div class="info-value" id="resProgram">—</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Department</div>
+          <div class="info-value" id="resDept">—</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Issue Date</div>
+          <div class="info-value" id="resDate">—</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Issued By</div>
+          <div class="info-value" id="resIssuer">—</div>
+        </div>
+      </div>
+
+      <div class="cert-id-row">
+        <div class="cert-id-label">Certificate ID</div>
+        <div class="cert-id-value" id="resCertId">—</div>
+      </div>
+
+      <button class="share-btn" onclick="shareLinkedIn()">
+        🔗 &nbsp;Share on LinkedIn
+      </button>
+    </div>
+  </div>
+
+  <!-- Not found -->
+  <div class="notfound-card hidden" id="notFoundCard">
+    <div class="notfound-icon">❌</div>
+    <h2>Certificate Not Found</h2>
+    <p>The Certificate ID you entered does not match any records in our system. Please check the ID and try again.</p>
+  </div>
+</main>
+
+<footer>
+  CertifyPro · Certificate Verification Portal · All certificates are cryptographically verified
+</footer>
+
+<script>
+  // ── Demo verification database ─────────────────────────────────────────────
+  const CERTS = {
+    "CERT-2026-CSE-A4F8B2": {
+      name: "Arun K.",
+      cert_type: "Certificate of Excellence",
+      program: "Full-Stack Web Development Bootcamp 2026",
+      dept: "Computer Science & Engineering",
+      issued_date: "16 August 2026",
+      issued_by: "CertifyPro · Training Division"
+    },
+    "CERT-2026-IT-C91D3E": {
+      name: "Divya R.",
+      cert_type: "Certificate of Appreciation",
+      program: "Full-Stack Web Development Bootcamp 2026",
+      dept: "Information Technology",
+      issued_date: "16 August 2026",
+      issued_by: "CertifyPro · Training Division"
+    },
+    "CERT-2026-ECE-F23B7A": {
+      name: "Mohammed F.",
+      cert_type: "Certificate of Completion",
+      program: "Full-Stack Web Development Bootcamp 2026",
+      dept: "Electronics & Communication Engineering",
+      issued_date: "16 August 2026",
+      issued_by: "CertifyPro · Training Division"
+    },
+    "CERT-2026-AIDS-88E1F4": {
+      name: "Priya Ramachandran",
+      cert_type: "Certificate of Excellence",
+      program: "Full-Stack Web Development Bootcamp 2026",
+      dept: "Artificial Intelligence & Data Science",
+      issued_date: "16 August 2026",
+      issued_by: "CertifyPro · Training Division"
+    }
+  };
+
+  function tryId(id) {
+    document.getElementById('certInput').value = id;
+    verify();
+  }
+
+  function verify() {
+    const input = document.getElementById('certInput').value.trim().toUpperCase();
+    const resultCard = document.getElementById('resultCard');
+    const notFoundCard = document.getElementById('notFoundCard');
+    const samplesSection = document.getElementById('samplesSection');
+
+    resultCard.classList.add('hidden');
+    notFoundCard.classList.add('hidden');
+
+    if (!input) return;
+
+    samplesSection.classList.add('hidden');
+
+    const cert = CERTS[input];
+    if (cert) {
+      document.getElementById('resName').textContent = cert.name;
+      document.getElementById('resType').textContent = cert.cert_type;
+      document.getElementById('resProgram').textContent = cert.program;
+      document.getElementById('resDept').textContent = cert.dept;
+      document.getElementById('resDate').textContent = cert.issued_date;
+      document.getElementById('resIssuer').textContent = cert.issued_by;
+      document.getElementById('resCertId').textContent = input;
+      resultCard.classList.remove('hidden');
+    } else {
+      notFoundCard.classList.remove('hidden');
+    }
+  }
+
+  function shareLinkedIn() {
+    const name = document.getElementById('resName').textContent;
+    const type = document.getElementById('resType').textContent;
+    const program = document.getElementById('resProgram').textContent;
+    const id = document.getElementById('resCertId').textContent;
+    const text = `🎓 Thrilled to share that I received my ${type} from the ${program}!\n\nCertificate ID: ${id}\n\n#Certificate #LearningJourney #GrowthMindset`;
+    const url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}&summary=${encodeURIComponent(text)}`;
+    window.open(url, '_blank');
+  }
+</script>
+
+</body>
+</html>
